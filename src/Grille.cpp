@@ -1,0 +1,202 @@
+#include "Grille.h"
+#include "Cellule.h"
+#include <cstdlib> // Pour rand()
+#include <ctime>   // Pour srand()
+#include <cassert>
+
+// Constructeur
+Grille::Grille(int largeur, int hauteur, int nbMines)
+    : largeur(largeur), hauteur(hauteur), nbMines(nbMines), cellules(hauteur, vector<Cellule>(largeur))
+{
+    srand(time(0)); // Initialisation du générateur de nombres aléatoires
+}
+
+// Destructeur
+Grille::~Grille() {}
+
+
+// Génère les mines en évitant la première case cliquée
+void Grille::genererMines(int xExclu, int yExclu)
+{
+    int minesPlacees = 0;
+    while (minesPlacees < nbMines)
+    {
+        int x = rand() % largeur;
+        int y = rand() % hauteur;
+
+        // Vérifie que la case choisie n'est pas déjà une mine et n'est pas la case exclue
+        if ((x != xExclu || y != yExclu) && !cellules[y][x].contientMine())
+        {
+            cellules[y][x] = Cellule(true);
+            minesPlacees++;
+        }
+    }
+    calculerMinesAdjacentes();
+}
+
+
+void Grille::calculerMinesAdjacentes()
+{
+    for (int y = 0; y < hauteur; y++)
+    {
+        for (int x = 0; x < largeur; x++)
+        {
+            if (!cellules[y][x].contientMine())
+            {
+                int compteur = 0;
+
+                for (int dx = -1; dx <= 1; dx++)
+                {
+                    for (int dy = -1; dy <= 1; dy++)
+                    {
+                        int nx = x + dx;
+                        int ny = y + dy;
+
+                        if (nx >= 0 && nx < largeur && ny >= 0 && ny < hauteur && cellules[ny][nx].contientMine())
+                            compteur++;
+                    }
+                }
+                cellules[y][x].setAdjacentMines(compteur);
+            }
+        }
+    }
+}
+
+
+// Révèle une case, retourne true si une mine est touchée
+bool Grille::revelerCase(int x, int y)
+{
+    if (x < 0 || x >= largeur || y < 0 || y >= hauteur || cellules[y][x].estDevoilee())
+        return false;
+
+    cellules[y][x].reveler();
+
+    if (cellules[y][x].contientMine())
+        return true; // Perdu !
+
+    // Effet de cascade si la case n'a pas de mines adjacentes
+    if (cellules[y][x].getAdjacentMines() == 0)
+        revelerEnCascade(x, y);
+
+    return false;
+}
+
+
+// Révélation en cascade des cases vides adjacentes
+void Grille::revelerEnCascade(int x, int y)
+{
+    for (int dx = -1; dx <= 1; dx++)
+    {
+        for (int dy = -1; dy <= 1; dy++)
+        {
+            int nx = x + dx;
+            int ny = y + dy;
+
+            if (nx >= 0 && nx < largeur && ny >= 0 && ny < hauteur && !cellules[ny][nx].estDevoilee())
+                revelerCase(nx, ny);
+        }
+    }
+}
+
+
+void Grille::basculerDrapeau(int x, int y)
+{
+    if (x >= 0 && x < largeur && y >= 0 && y < hauteur)
+        cellules[y][x].basculerDrapeau();
+}
+
+// Vérifie si toutes les cellules non minées sont révélées
+bool Grille::estComplete() const
+{
+    for (int y = 0; y < hauteur; y++)
+    {
+        for (int x = 0; x < largeur; x++)
+        {
+            if (!cellules[y][x].contientMine() && !cellules[y][x].estDevoilee())
+                return false;
+        }
+    }
+    return true;
+}
+
+
+// Retourne la largeur de la grille
+int Grille::getLargeur() const { return largeur; }
+
+// Retourne la hauteur de la grille
+int Grille::getHauteur() const { return hauteur; }
+
+// Retourne le nombre total de mines
+int Grille::getNombreMines() const { return nbMines; }
+
+
+bool Grille::contientMine(int x, int y) const
+{
+    // Vérifier si les coordonnées sont dans les limites de la grille
+    if (x < 0 || x >= largeur || y < 0 || y >= hauteur)
+    {
+        return false; // Hors de la grille, donc pas de mine
+    }
+
+    // Retourner si la cellule contient une mine
+    return cellules[y][x].contientMine();
+}
+
+int Grille::getAdjacentMines(int x, int y) const
+{
+    // Vérifier si les coordonnées sont hors de la grille
+    if (x < 0 || x >= largeur || y < 0 || y >= hauteur)
+    {
+        return 0; // Hors des limites, on considère qu'il n'y a pas de mines adjacentes
+    }
+
+    // Retourner le nombre de mines adjacentes
+    return cellules[y][x].getAdjacentMines();
+}
+
+
+// Test de régression
+void Grille::testRegression()
+{
+    Grille grille1(5, 5, 5);
+    grille1.genererMines(2, 2);
+    Grille grille2(2, 2, 3);
+    grille2.genererMines(0, 0);
+    Grille grille3(2, 2, 0);
+    Grille grille4(2, 2, 0);
+
+    // Vérification des dimensions
+    assert(grille1.getLargeur() == 5);
+    assert(grille1.getHauteur() == 5);
+    assert(grille1.getNombreMines() == 5);
+    assert(grille2.getLargeur() == 2);
+    assert(grille2.getHauteur() == 2);
+    assert(grille2.getNombreMines() == 3);
+
+    // Test de révélation
+    assert(!grille1.revelerCase(2, 2));
+    assert(!grille2.revelerCase(0, 0));
+    assert(grille2.revelerCase(0, 1));
+    assert(grille2.revelerCase(1, 1));
+    assert(grille2.revelerCase(1, 0));
+    assert(grille2.contientMine(0, 1));
+    assert(grille2.contientMine(1, 1));
+    assert(grille2.contientMine(1, 0));
+    assert(grille2.getAdjacentMines(0,0) == 3);
+    assert(!grille3.revelerCase(1, 1));
+
+    grille4.basculerDrapeau(1, 1);
+    assert(grille4.cellules[1][1].aDrapeau() == true);
+
+    grille4.basculerDrapeau(1, 1);
+    assert(grille4.cellules[1][1].aDrapeau() == false);
+
+
+    // Vérification de la victoire
+    assert(!grille1.estComplete());
+    assert(grille2.estComplete());
+    assert(grille3.estComplete());
+
+
+    cout << "Test de regression Grille : OK" << endl;
+}
