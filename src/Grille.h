@@ -93,8 +93,8 @@ public:
      */
     int getAdjacentMines(int x, int y) const;
 
-    bool estDevoilee(int x, int y) const { return cellules[y][x].estDevoilee(); }
-    bool aDrapeau(int x, int y) const { return cellules[y][x].aDrapeau(); }
+    bool estDevoilee(int x, int y) const;
+    bool aDrapeau(int x, int y) const;
 
 
     // Test de régression

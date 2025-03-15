@@ -154,6 +154,8 @@ int Grille::getAdjacentMines(int x, int y) const
     return cellules[y][x].getAdjacentMines();
 }
 
+bool Grille::estDevoilee(int x, int y) const { return cellules[y][x].estDevoilee(); }
+bool Grille::aDrapeau(int x, int y) const { return cellules[y][x].aDrapeau(); }
 
 // Test de régression
 void Grille::testRegression()
@@ -186,10 +188,10 @@ void Grille::testRegression()
     assert(!grille3.revelerCase(1, 1));
 
     grille4.basculerDrapeau(1, 1);
-    assert(grille4.cellules[1][1].aDrapeau() == true);
+    assert(grille4.aDrapeau(1,1) == true);
 
     grille4.basculerDrapeau(1, 1);
-    assert(grille4.cellules[1][1].aDrapeau() == false);
+    assert(grille4.aDrapeau(1,1) == false);
 
 
     // Vérification de la victoire
