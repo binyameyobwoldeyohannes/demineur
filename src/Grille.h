@@ -95,6 +95,15 @@ public:
 
     bool estDevoilee(int x, int y) const;
     bool aDrapeau(int x, int y) const;
+    int getNbCasesRevelee() const;
+    int getNbDrapeauRestant() const;
+    void revelerMine(int x, int y);
+    int getXMineTouchee() const;
+    int getYMineTouchee() const;
+
+
+
+
 
 
     // Test de régression
@@ -104,6 +113,11 @@ private:
     int largeur;  // Nombre de colonnes
     int hauteur;  // Nombre de lignes
     int nbMines;  // Nombre total de mines dans la grille
+    int nbCasesRevelee;
+    int nbDrapeauRestant;
+    int xMineTouchee;
+    int yMineTouchee;
+
 
     vector<vector<Cellule>> cellules;  // Grille contenant les cellules
 

@@ -6,7 +6,7 @@
 
 // Constructeur
 Grille::Grille(int largeur, int hauteur, int nbMines)
-    : largeur(largeur), hauteur(hauteur), nbMines(nbMines), cellules(hauteur, vector<Cellule>(largeur))
+    : largeur(largeur), hauteur(hauteur), nbMines(nbMines),nbCasesRevelee(0),nbDrapeauRestant(nbMines), cellules(hauteur, vector<Cellule>(largeur))
 {
     srand(time(0)); // Initialisation du générateur de nombres aléatoires
 }
@@ -70,9 +70,14 @@ bool Grille::revelerCase(int x, int y)
         return false;
 
     cellules[y][x].reveler();
+    if (!cellules[y][x].contientMine())
+        nbCasesRevelee++;
 
-    if (cellules[y][x].contientMine())
+    if (cellules[y][x].contientMine()){
+        xMineTouchee = x;
+        yMineTouchee = y;
         return true; // Perdu !
+    }
 
     // Effet de cascade si la case n'a pas de mines adjacentes
     if (cellules[y][x].getAdjacentMines() == 0)
@@ -93,7 +98,35 @@ void Grille::revelerEnCascade(int x, int y)
             int ny = y + dy;
 
             if (nx >= 0 && nx < largeur && ny >= 0 && ny < hauteur && !cellules[ny][nx].estDevoilee())
-                revelerCase(nx, ny);
+                {
+                    if (aDrapeau(nx,ny))
+                    {
+                       basculerDrapeau(nx,ny);
+                    }
+
+                    revelerCase(nx, ny);}
+        }
+    }
+}
+
+
+void Grille::revelerMine(int x, int y) {
+
+    // Parcourt toutes les cellules de la grille
+    for (int i = 0; i < hauteur; i++) {
+        for (int j = 0; j < largeur; j++) {
+            // On exclut la cellule (x, y) déjà gérée par revelerCase
+            if (j == x && i == y)
+                continue;
+            // Si la cellule contient une mine et n'est pas encore révélée
+            if (cellules[i][j].contientMine() && !cellules[i][j].estDevoilee()) {
+                // Si la cellule est marquée d'un drapeau, on le retire
+                if (!cellules[i][j].aDrapeau()) {
+
+                // Force la révélation de la mine
+                cellules[i][j].reveler();}
+
+            }
         }
     }
 }
@@ -102,7 +135,15 @@ void Grille::revelerEnCascade(int x, int y)
 void Grille::basculerDrapeau(int x, int y)
 {
     if (x >= 0 && x < largeur && y >= 0 && y < hauteur)
+
+        {
         cellules[y][x].basculerDrapeau();
+        if (aDrapeau(x,y)) nbDrapeauRestant--;
+        else nbDrapeauRestant++;
+
+    }
+
+
 }
 
 // Vérifie si toutes les cellules non minées sont révélées
@@ -156,6 +197,11 @@ int Grille::getAdjacentMines(int x, int y) const
 
 bool Grille::estDevoilee(int x, int y) const { return cellules[y][x].estDevoilee(); }
 bool Grille::aDrapeau(int x, int y) const { return cellules[y][x].aDrapeau(); }
+int Grille::getNbCasesRevelee() const { return nbCasesRevelee; }
+int Grille::getNbDrapeauRestant() const { return nbDrapeauRestant; }
+int Grille::getXMineTouchee() const { return xMineTouchee; }
+int Grille::getYMineTouchee() const { return yMineTouchee; }
+
 
 // Test de régression
 void Grille::testRegression()

@@ -2,7 +2,7 @@
 #define JEU_H
 
 #include "Grille.h"
-
+#include "Affichage.h"
 #include <iostream>
 
 /**
@@ -87,9 +87,12 @@ void jouerAvecAffichage();
 
 
 private:
+    SDL_Window* window;                        ///< Pointeur sur la fenêtre SDL
+    SDL_Renderer* renderer;                    ///< Pointeur sur le renderer SDL
     Grille grille;        // La grille du démineur.
     bool finJeu;          // Indique si la partie est terminée.
     bool victoire;        // Indique si le joueur a gagné la partie.
+    Affichage* affichage;
 
 };
 
