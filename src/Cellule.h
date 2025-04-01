@@ -18,7 +18,7 @@ public:
      * @brief Constructeur avec paramètre.
      * @param estMine Indique si la cellule contient une mine.
      */
-    explicit Cellule(bool estMine);
+    explicit Cellule(bool estMine,bool aDrapeau);
 
     /**
      * @brief Destructeur de la classe Cellule.

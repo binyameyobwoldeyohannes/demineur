@@ -100,6 +100,9 @@ public:
     void revelerMine(int x, int y);
     int getXMineTouchee() const;
     int getYMineTouchee() const;
+    void incrementationGrille(int increment_largeur,int increment_hauteur,int increment_mines);
+    const std::vector<std::pair<int, int>>& getDrapeauxMalPlaces() const;
+    void calculerDrapeauxMalPlaces();
 
 
 
@@ -115,8 +118,11 @@ private:
     int nbMines;  // Nombre total de mines dans la grille
     int nbCasesRevelee;
     int nbDrapeauRestant;
+    bool minesGenerees;
     int xMineTouchee;
     int yMineTouchee;
+    vector<std::pair<int, int>> drapeauxMalPlaces;
+
 
 
     vector<vector<Cellule>> cellules;  // Grille contenant les cellules

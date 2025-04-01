@@ -3,10 +3,11 @@
 #include <cstdlib> // Pour rand()
 #include <ctime>   // Pour srand()
 #include <cassert>
+using namespace std;
 
 // Constructeur
 Grille::Grille(int largeur, int hauteur, int nbMines)
-    : largeur(largeur), hauteur(hauteur), nbMines(nbMines),nbCasesRevelee(0),nbDrapeauRestant(nbMines), cellules(hauteur, vector<Cellule>(largeur))
+    : largeur(largeur), hauteur(hauteur), nbMines(nbMines),nbCasesRevelee(0),nbDrapeauRestant(nbMines),minesGenerees(false),xMineTouchee(-1),yMineTouchee(-1), cellules(hauteur, vector<Cellule>(largeur))
 {
     srand(time(0)); // Initialisation du générateur de nombres aléatoires
 }
@@ -18,6 +19,7 @@ Grille::~Grille() {}
 // Génère les mines en évitant la première case cliquée
 void Grille::genererMines(int xExclu, int yExclu)
 {
+    minesGenerees=true;
     int minesPlacees = 0;
     while (minesPlacees < nbMines)
     {
@@ -27,11 +29,12 @@ void Grille::genererMines(int xExclu, int yExclu)
         // Vérifie que la case choisie n'est pas déjà une mine et n'est pas la case exclue
         if ((x != xExclu || y != yExclu) && !cellules[y][x].contientMine())
         {
-            cellules[y][x] = Cellule(true);
+            cellules[y][x] = Cellule(true,cellules[y][x].aDrapeau());
             minesPlacees++;
         }
     }
     calculerMinesAdjacentes();
+    calculerDrapeauxMalPlaces();
 }
 
 
@@ -129,6 +132,7 @@ void Grille::revelerMine(int x, int y) {
             }
         }
     }
+    calculerDrapeauxMalPlaces();
 }
 
 
@@ -138,8 +142,12 @@ void Grille::basculerDrapeau(int x, int y)
 
         {
         cellules[y][x].basculerDrapeau();
+        if (!cellules[y][x].estDevoilee()){
         if (aDrapeau(x,y)) nbDrapeauRestant--;
-        else nbDrapeauRestant++;
+        else nbDrapeauRestant++;}
+        if (minesGenerees) {
+            calculerDrapeauxMalPlaces();
+        }
 
     }
 
@@ -201,6 +209,72 @@ int Grille::getNbCasesRevelee() const { return nbCasesRevelee; }
 int Grille::getNbDrapeauRestant() const { return nbDrapeauRestant; }
 int Grille::getXMineTouchee() const { return xMineTouchee; }
 int Grille::getYMineTouchee() const { return yMineTouchee; }
+void Grille::incrementationGrille(int increment_largeur,int increment_hauteur,int increment_mines)
+{
+    int increment_l=increment_largeur+largeur;
+    int increment_h=increment_hauteur+hauteur;
+    int increment_m=increment_mines+nbMines;
+
+
+    if (increment_l>=1 &&increment_l<=35)
+    {
+        largeur=increment_l;
+    }
+    if (increment_l<1)
+    {
+        largeur=1;
+    }
+    if (increment_l>35)
+    {
+        largeur=35;
+    }
+    if (increment_h>=1 &&increment_h<=25)
+    {
+        hauteur=increment_h;
+    }
+    if (increment_h<1)
+    {
+        hauteur=1;
+    }
+    if (increment_h>25)
+    {
+        hauteur=25;
+    }
+
+        int mines_max=getHauteur()*getLargeur()-1;
+
+    if (increment_m>=0 && increment_m<=mines_max)
+    {
+        nbMines=increment_m;
+    }
+    if (increment_m<0)
+    {
+        nbMines=0;
+    }
+    if (increment_m>mines_max)
+    {
+        nbMines=mines_max;
+    }
+}
+
+
+void Grille::calculerDrapeauxMalPlaces() {
+    drapeauxMalPlaces.clear();
+    for (int y = 0; y < hauteur; ++y) {
+        for (int x = 0; x < largeur; ++x) {
+            if (aDrapeau(x, y) && !contientMine(x, y)) {
+                drapeauxMalPlaces.emplace_back(x, y);
+            }
+        }
+    }
+}
+
+const vector<pair<int, int>>& Grille::getDrapeauxMalPlaces() const {
+    return drapeauxMalPlaces;
+}
+
+
+
 
 
 // Test de régression
@@ -244,6 +318,19 @@ void Grille::testRegression()
     assert(!grille1.estComplete());
     assert(grille2.estComplete());
     assert(grille3.estComplete());
+
+    // Test de l'incrémentation et des limites
+    Grille grille5(10, 10, 10);
+    grille5.incrementationGrille(-15, -15, -20); // Descente sous les limites
+    assert(grille5.getLargeur() == 1);
+    assert(grille5.getHauteur() == 1);
+    assert(grille5.getNombreMines() == 0);
+
+    grille5.incrementationGrille(100, 100, 1000); // Dépasse les limites max
+    assert(grille5.getLargeur() == 35);
+    assert(grille5.getHauteur() == 25);
+    int minesMax = grille5.getLargeur() * grille5.getHauteur() - 1;
+    assert(grille5.getNombreMines() == minesMax);
 
 
     cout << "Test de regression Grille : OK" << endl;

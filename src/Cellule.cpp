@@ -6,7 +6,7 @@ using namespace std;
 
 Cellule::Cellule() : estMine(false), devoilee(false), drapeau(false), adjacentMines(0) {}
 
-Cellule::Cellule(bool estMine) : estMine(estMine), devoilee(false), drapeau(false), adjacentMines(0) {}
+Cellule::Cellule(bool estMine, bool aDrapeau) : estMine(estMine), devoilee(false), drapeau(aDrapeau), adjacentMines(0) {}
 
 Cellule::~Cellule() {}
 
@@ -58,8 +58,11 @@ void Cellule::testRegression() {
     c1.reveler();
     assert(c1.estDevoilee() == true);
 
-    Cellule c2(true);
+    Cellule c2(true,false);
     assert(c2.contientMine() == true);
+    assert(c2.aDrapeau() == false);
+    c2.basculerDrapeau();
+    assert(c2.aDrapeau() == true);
 
     c2.setAdjacentMines(3);
     assert(c2.getAdjacentMines() == 3);
