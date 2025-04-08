@@ -1,0 +1,592 @@
+#include "AffichageFin.h"
+#include "Cellule.h"
+#include "Grille.h"
+#include "Parametres.h"
+#include <iostream>
+#include <SDL2/SDL.h>
+#include <SDL2/SDL_image.h>
+#include <SDL2/SDL_ttf.h>
+
+using namespace std;
+
+//
+// Constructeur
+//
+AffichageFin::AffichageFin(SDL_Renderer* r)
+    : renderer(r),font(nullptr)
+{
+    // Charger la police
+    font = TTF_OpenFont("data/arial.ttf", 24);
+    if (!font)
+    {
+        cerr << "Erreur lors du chargement de la police: " << TTF_GetError() << endl;
+    }
+
+
+
+    // Charger les textures
+    loadTextures();
+}
+
+
+
+//
+// Destructeur
+//
+AffichageFin::~AffichageFin()
+{
+    freeTextures();
+    if (font)
+    {
+        TTF_CloseFont(font);
+        font = nullptr;
+    }
+
+
+}
+
+//
+// Charge les textures nécessaires
+//
+void AffichageFin::loadTextures()
+{
+
+    SDL_Surface* surface = IMG_Load("data/case_couverte.png");
+    if (!surface)
+    {
+        cerr << "Erreur IMG_Load case_couverte.png: " << IMG_GetError() << endl;
+    }
+    else
+    {
+        textures["case_couverte"] = SDL_CreateTextureFromSurface(renderer, surface);
+        SDL_FreeSurface(surface);
+    }
+    surface = IMG_Load("data/case_couverte_nuit.png");
+    if (!surface)
+    {
+        cerr << "Erreur IMG_Load case_couverte_nuit.png: " << IMG_GetError() << endl;
+    }
+    else
+    {
+        textures["case_couverte_nuit"] = SDL_CreateTextureFromSurface(renderer, surface);
+        SDL_FreeSurface(surface);
+    }
+
+    // Texture pour la case révélée (fond)
+    surface = IMG_Load("data/case_revelee_0_voisins.png");
+    if (!surface)
+    {
+        cerr << "Erreur IMG_Load case_revelee_0_voisins.png: " << IMG_GetError() << endl;
+    }
+    else
+    {
+        textures["case_revelee_0_voisins"] = SDL_CreateTextureFromSurface(renderer, surface);
+        SDL_FreeSurface(surface);
+    }
+
+    surface = IMG_Load("data/case_revelee_1_voisins.png");
+    if (!surface)
+    {
+        cerr << "Erreur IMG_Load case_revelee_1_voisins.png: " << IMG_GetError() << endl;
+    }
+    else
+    {
+        textures["case_revelee_1_voisins"] = SDL_CreateTextureFromSurface(renderer, surface);
+        SDL_FreeSurface(surface);
+    }
+
+    surface = IMG_Load("data/case_revelee_2_voisins.png");
+    if (!surface)
+    {
+        cerr << "Erreur IMG_Load case_revelee_2_voisins.png: " << IMG_GetError() << endl;
+    }
+    else
+    {
+        textures["case_revelee_2_voisins"] = SDL_CreateTextureFromSurface(renderer, surface);
+        SDL_FreeSurface(surface);
+    }
+
+    surface = IMG_Load("data/case_revelee_3_voisins.png");
+    if (!surface)
+    {
+        cerr << "Erreur IMG_Load case_revelee_3_voisins.png: " << IMG_GetError() << endl;
+    }
+    else
+    {
+        textures["case_revelee_3_voisins"] = SDL_CreateTextureFromSurface(renderer, surface);
+        SDL_FreeSurface(surface);
+    }
+
+    surface = IMG_Load("data/case_revelee_4_voisins.png");
+    if (!surface)
+    {
+        cerr << "Erreur IMG_Load case_revelee_4_voisins.png: " << IMG_GetError() << endl;
+    }
+    else
+    {
+        textures["case_revelee_4_voisins"] = SDL_CreateTextureFromSurface(renderer, surface);
+        SDL_FreeSurface(surface);
+    }
+
+    surface = IMG_Load("data/case_revelee_5_voisins.png");
+    if (!surface)
+    {
+        cerr << "Erreur IMG_Load case_revelee_5_voisins.png: " << IMG_GetError() << endl;
+    }
+    else
+    {
+        textures["case_revelee_5_voisins"] = SDL_CreateTextureFromSurface(renderer, surface);
+        SDL_FreeSurface(surface);
+    }
+
+    surface = IMG_Load("data/case_revelee_6_voisins.png");
+    if (!surface)
+    {
+        cerr << "Erreur IMG_Load case_revelee_6_voisins.png: " << IMG_GetError() << endl;
+    }
+    else
+    {
+        textures["case_revelee_6_voisins"] = SDL_CreateTextureFromSurface(renderer, surface);
+        SDL_FreeSurface(surface);
+    }
+
+    surface = IMG_Load("data/case_revelee_7_voisins.png");
+    if (!surface)
+    {
+        cerr << "Erreur IMG_Load case_revelee_7_voisins.png: " << IMG_GetError() << endl;
+    }
+    else
+    {
+        textures["case_revelee_7_voisins"] = SDL_CreateTextureFromSurface(renderer, surface);
+        SDL_FreeSurface(surface);
+    }
+
+    surface = IMG_Load("data/case_revelee_8_voisins.png");
+    if (!surface)
+    {
+        cerr << "Erreur IMG_Load case_revelee_8_voisins.png: " << IMG_GetError() << endl;
+    }
+    else
+    {
+        textures["case_revelee_8_voisins"] = SDL_CreateTextureFromSurface(renderer, surface);
+        SDL_FreeSurface(surface);
+    }
+
+    // Texture pour la mine
+    surface = IMG_Load("data/mine.png");
+    if (!surface)
+    {
+        cerr << "Erreur IMG_Load mine.png: " << IMG_GetError() << endl;
+    }
+    else
+    {
+        textures["mine"] = SDL_CreateTextureFromSurface(renderer, surface);
+        SDL_FreeSurface(surface);
+
+    }
+
+    surface = IMG_Load("data/mine_apres_touche.png");
+    if (!surface)
+    {
+        cerr << "Erreur IMG_Load mine_apres_touche.png: " << IMG_GetError() << endl;
+    }
+    else
+    {
+        textures["mine_apres_touche"] = SDL_CreateTextureFromSurface(renderer, surface);
+        SDL_FreeSurface(surface);
+
+    }
+
+
+    // Texture pour le drapeau
+    surface = IMG_Load("data/drapeau.png");
+    if (!surface)
+    {
+        cerr << "Erreur IMG_Load drapeau.png: " << IMG_GetError() << endl;
+    }
+    else
+    {
+        textures["drapeau"] = SDL_CreateTextureFromSurface(renderer, surface);
+        SDL_FreeSurface(surface);
+    }
+
+    surface = IMG_Load("data/drapeau_nuit.png");
+    if (!surface)
+    {
+        cerr << "Erreur IMG_Load drapeau_nuit.png: " << IMG_GetError() << endl;
+    }
+    else
+    {
+        textures["drapeau_nuit"] = SDL_CreateTextureFromSurface(renderer, surface);
+        SDL_FreeSurface(surface);
+    }
+
+    surface = IMG_Load("data/drapeau_mal_placee.png");
+    if (!surface)
+    {
+        cerr << "Erreur IMG_Load drapeau_mal_placee.png: " << IMG_GetError() << endl;
+    }
+    else
+    {
+        textures["drapeau_mal_placee"] = SDL_CreateTextureFromSurface(renderer, surface);
+        SDL_FreeSurface(surface);
+    }
+
+    surface = IMG_Load("data/horloge.png");
+    if (!surface)
+    {
+        cerr << "Erreur IMG_Load horloge.png: " << IMG_GetError() << endl;
+    }
+    else
+    {
+        textures["horloge"] = SDL_CreateTextureFromSurface(renderer, surface);
+        SDL_FreeSurface(surface);
+    }
+    surface = IMG_Load("data/horloge_nuit.png");
+    if (!surface)
+    {
+        cerr << "Erreur IMG_Load horloge_nuit.png: " << IMG_GetError() << endl;
+    }
+    else
+    {
+        textures["horloge_nuit"] = SDL_CreateTextureFromSurface(renderer, surface);
+        SDL_FreeSurface(surface);
+    }
+
+    surface = IMG_Load("data/rejouer.png");
+    if (!surface)
+    {
+        cerr << "Erreur IMG_Load rejouer.png: " << IMG_GetError() << endl;
+    }
+    else
+    {
+        textures["rejouer"] = SDL_CreateTextureFromSurface(renderer, surface);
+        SDL_FreeSurface(surface);
+    }
+
+    surface = IMG_Load("data/menu.png");
+    if (!surface)
+    {
+        cerr << "Erreur IMG_Load menu.png: " << IMG_GetError() << endl;
+    }
+    else
+    {
+        textures["menu"] = SDL_CreateTextureFromSurface(renderer, surface);
+        SDL_FreeSurface(surface);
+    }
+
+    // Vous pouvez ajouter d'autres textures pour les chiffres, etc.
+}
+
+//
+
+void AffichageFin::renderText(const string &text, int x, int y, SDL_Color color)
+{
+    // Nettoyage préventif de l'ancienne texture
+    auto it = textures.find("affichage_texte");
+    if (it != textures.end())
+    {
+        SDL_DestroyTexture(it->second);
+        textures.erase(it);
+    }
+
+    // Création de la surface
+    SDL_Surface* surface = TTF_RenderText_Solid(font, text.c_str(), color);
+    if (!surface)
+    {
+        cerr << "Erreur création surface texte: " << TTF_GetError() << endl;
+        return;
+    }
+
+    // Création de la texture
+    SDL_Texture* texture = SDL_CreateTextureFromSurface(renderer, surface);
+    SDL_FreeSurface(surface); // Libération IMMÉDIATE de la surface
+
+    if (!texture)
+    {
+        cerr << "Erreur création texture texte: " << SDL_GetError() << endl;
+        return;
+    }
+
+    // Mise à jour de la map
+    textures["affichage_texte"] = texture;
+
+    // Rendu
+    SDL_Rect dest = {x, y, surface->w, surface->h};
+    SDL_RenderCopy(renderer, texture, nullptr, &dest);
+}
+// Rendu de la grille
+//
+void AffichageFin::render(const Grille &grille, bool victoire,int temps,const Parametres & parametres)
+{
+    // Effacer l'écran avec une couleur de fond
+    if (parametres.getTheme()==0) SDL_SetRenderDrawColor(renderer, 255, 255, 255, 255);
+    else SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
+    SDL_RenderClear(renderer);
+
+    // Dimensions d'une cellule
+    calculerDimensionsCellules(grille);
+    int windowWidth, windowHeight;
+    SDL_GetRendererOutputSize(renderer, &windowWidth, &windowHeight);
+    mettreAJourPos(grille);
+    int score_max=grille.getHauteur()*grille.getLargeur()-grille.getNombreMines();
+
+    SDL_Color noir = {0, 0, 0, 255};
+    SDL_Color blanc = {255, 255, 255, 255};
+
+// ===== Horloge =====
+    SDL_Rect dest_horloge = {horloge_x, haut_y, iconSize, iconSize_y};
+    if (parametres.getTheme()==0)
+    {
+        SDL_RenderCopy(renderer, textures["horloge"], nullptr, &dest_horloge);
+        renderText(to_string(temps) + "s", horlogeTexte_x, haut_y + iconSize_y / 4, noir);
+
+// ===== Score =====
+        renderText("Score: " + to_string(grille.getNbCasesRevelee()) + "/" + to_string(score_max),
+                   scoreTexte_x, haut_y + iconSize_y / 4, noir);
+
+// ===== Victoire ou Perdu =====
+        if (victoire)
+            renderText("Victoire!", resultatTexte_x, haut_y + iconSize_y / 4, noir);
+        else
+            renderText("Perdu!", resultatTexte_x, haut_y + iconSize_y / 4, noir);
+    }
+
+    else if (parametres.getTheme()==1)
+    {
+        SDL_RenderCopy(renderer, textures["horloge_nuit"], nullptr, &dest_horloge);
+        renderText(to_string(temps) + "s", horlogeTexte_x, haut_y + iconSize_y / 4, blanc);
+
+// ===== Score =====
+        renderText("Score: " + to_string(grille.getNbCasesRevelee()) + "/" + to_string(score_max),
+                   scoreTexte_x, haut_y + iconSize_y / 4, blanc);
+
+// ===== Victoire ou Perdu =====
+        if (victoire)
+            renderText("Victoire!", resultatTexte_x, haut_y + iconSize_y / 4, blanc);
+        else
+            renderText("Perdu!", resultatTexte_x, haut_y + iconSize_y / 4, blanc);
+    }
+// ===== Rejouer =====
+    dest_rejouer = {rejouer_x, haut_y, rejouer_menu_y, iconSize_y};
+    SDL_RenderCopy(renderer, textures["rejouer"], nullptr, &dest_rejouer);
+
+// ===== Menu
+    dest_menu = {menu_x, haut_y, rejouer_menu_y, iconSize_y};
+
+    SDL_RenderCopy(renderer, textures["menu"], nullptr, &dest_menu);
+
+
+    for (int y = 0; y < grille.getHauteur(); ++y)
+    {
+        for (int x = 0; x < grille.getLargeur(); ++x)
+        {
+            SDL_Rect dest = {x * celluleLargeur,y * celluleHauteur+marge, celluleLargeur, celluleHauteur };
+
+            if (!grille.estDevoilee(x, y))
+            {
+                // Si la case n'est pas révélée, afficher la case couverte
+                if (grille.aDrapeau(x, y))
+                {
+                    if (parametres.getTheme()==0) SDL_RenderCopy(renderer, textures["drapeau"], nullptr, &dest);
+                    else if (parametres.getTheme()==1) SDL_RenderCopy(renderer, textures["drapeau_nuit"], nullptr, &dest);
+                }
+                else
+                {
+                    if (parametres.getTheme()==0) SDL_RenderCopy(renderer, textures["case_couverte"], nullptr, &dest);
+                    else if (parametres.getTheme()==1) SDL_RenderCopy(renderer, textures["case_couverte_nuit"], nullptr, &dest);
+                }
+            }
+            else
+            {
+
+                // La case est révélée
+                if (grille.contientMine(x, y))
+                {
+                    // Afficher une mine
+                    if (grille.getXMineTouchee() == x && grille.getYMineTouchee() == y)
+                    {
+                        SDL_RenderCopy(renderer, textures["mine"], nullptr, &dest);
+                    }
+                    else
+                    {
+                        SDL_RenderCopy(renderer, textures["mine_apres_touche"], nullptr, &dest);
+                    }
+
+
+
+
+                }
+                else
+                {
+                    // Afficher la case révélée (vous pouvez superposer le nombre de mines adjacentes ici)                  SDL_RenderCopy(renderer, textures["case_revelee"], nullptr, &dest);
+                    // Pour simplifier, on affiche uniquement le fond révélé
+                    if (grille.getAdjacentMines(x,y)==0)
+                    {
+                        SDL_RenderCopy(renderer, textures["case_revelee_0_voisins"], nullptr, &dest);
+                    }
+                    if (grille.getAdjacentMines(x,y)==1)
+                    {
+                        SDL_RenderCopy(renderer, textures["case_revelee_1_voisins"], nullptr, &dest);
+                    }
+                    if (grille.getAdjacentMines(x,y)==2)
+                    {
+                        SDL_RenderCopy(renderer, textures["case_revelee_2_voisins"], nullptr, &dest);
+                    }
+                    if (grille.getAdjacentMines(x,y)==3)
+                    {
+                        SDL_RenderCopy(renderer, textures["case_revelee_3_voisins"], nullptr, &dest);
+                    }
+                    if (grille.getAdjacentMines(x,y)==4)
+                    {
+                        SDL_RenderCopy(renderer, textures["case_revelee_4_voisins"], nullptr, &dest);
+                    }
+                    if (grille.getAdjacentMines(x,y)==5)
+                    {
+                        SDL_RenderCopy(renderer, textures["case_revelee_5_voisins"], nullptr, &dest);
+                    }
+                    if (grille.getAdjacentMines(x,y)==6)
+                    {
+                        SDL_RenderCopy(renderer, textures["case_revelee_6_voisins"], nullptr, &dest);
+                    }
+                    if (grille.getAdjacentMines(x,y)==7)
+                    {
+                        SDL_RenderCopy(renderer, textures["case_revelee_7_voisins"], nullptr, &dest);
+                    }
+                    if (grille.getAdjacentMines(x,y)==8)
+                    {
+                        SDL_RenderCopy(renderer, textures["case_revelee_8_voisins"], nullptr, &dest);
+                    }
+                }
+            }
+            if (grille.getXMineTouchee() != -1)   // -1 signifie "aucune mine touchée"
+            {
+                for (const auto& pos : grille.getDrapeauxMalPlaces())
+                {
+                    int x = pos.first;
+                    int y = pos.second;
+                    SDL_Rect destMalPlace =
+                    {
+                        x * celluleLargeur,
+                        y * celluleHauteur + marge,
+                        celluleLargeur,
+                        celluleHauteur
+                    };
+                    SDL_RenderCopy(renderer, textures["drapeau_mal_placee"], nullptr, &destMalPlace);
+                }
+            }
+        }
+    }
+
+
+
+
+
+
+    // Présenter le rendu à l'écran
+    SDL_RenderPresent(renderer);
+
+}
+
+//
+
+
+//
+// Libère les textures chargées
+//
+void AffichageFin::freeTextures()
+{
+    for (auto &pair : textures)
+    {
+        if (pair.second)
+        {
+            SDL_DestroyTexture(pair.second);
+        }
+    }
+    textures.clear();
+}
+
+
+void AffichageFin::calculerDimensionsCellules(const Grille &grille)
+{
+    int windowWidth, windowHeight;
+    SDL_GetRendererOutputSize(renderer, &windowWidth, &windowHeight);
+
+    if (windowWidth != ancienneLargeurFenetre || windowHeight != ancienneHauteurFenetre|| ancienneGrilleLargeur!=grille.getLargeur() || ancienneGrilleHauteur!=grille.getHauteur())
+    {
+        ancienneLargeurFenetre = windowWidth;
+        ancienneHauteurFenetre = windowHeight;
+        ancienneGrilleLargeur=grille.getLargeur();
+        ancienneGrilleHauteur=grille.getHauteur();
+
+        marge = 0.2 * windowHeight;
+
+        if (windowWidth < 1125 && windowHeight < 1300 && grille.getLargeur() > 2 && grille.getHauteur() > 2)
+        {
+            celluleLargeur = windowWidth / grille.getLargeur();
+            celluleHauteur = (windowHeight - marge) / grille.getHauteur();
+        }
+        else
+        {
+            if (grille.getLargeur() > grille.getHauteur())
+            {
+                celluleLargeur = windowWidth / grille.getLargeur();
+                celluleHauteur = (windowHeight - marge) / grille.getLargeur();
+            }
+            else
+            {
+                celluleLargeur = windowWidth / grille.getHauteur();
+                celluleHauteur = (windowHeight - marge) / grille.getHauteur();
+            }
+        }
+    }
+}
+
+void AffichageFin::mettreAJourPos(const Grille& grille)
+{
+    int windowWidth, windowHeight;
+    SDL_GetRendererOutputSize(renderer, &windowWidth, &windowHeight);
+
+    if (windowWidth != ancienneLargeurFenetrePos || windowHeight != ancienneHauteurFenetrePos)
+    {
+        ancienneLargeurFenetrePos = windowWidth;
+        ancienneHauteurFenetrePos = windowHeight;
+        // Mise à jour de la police selon la taille de la fenêtre
+        if (font)
+        {
+            TTF_CloseFont(font);  // Fermer l'ancienne police
+        }
+        if (windowWidth<=windowHeight)
+            font = TTF_OpenFont("data/arial.ttf", windowWidth / 25);
+        if (windowWidth>windowHeight)
+            font = TTF_OpenFont("data/arial.ttf", windowHeight / 25);
+        if (!font)
+        {
+            cout << "Erreur chargement police : " << TTF_GetError() << endl;
+        }
+
+        iconSize = windowWidth / 18;
+        iconSize_y = windowHeight / 18;
+        haut_y = windowHeight * 0.07;
+        horloge_x=windowWidth * 0.05;
+        rejouer_x=windowWidth * 0.7;
+        menu_x=windowWidth * 0.85;
+        horlogeTexte_x=windowWidth * 0.05 + iconSize + 10;
+        scoreTexte_x=windowWidth * 0.25;
+        resultatTexte_x=windowWidth * 0.45 + iconSize + 10;
+        rejouer_menu_y=windowWidth/10;
+    }
+
+}
+
+const SDL_Rect& AffichageFin:: getDest_rejouer() const
+{
+    return dest_rejouer;
+}
+const SDL_Rect& AffichageFin:: getDest_menu() const
+{
+    return dest_menu;
+}
+
+
+
