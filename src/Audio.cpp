@@ -13,6 +13,13 @@ Audio::Audio() : musique(nullptr) {
         effetSon["reveler"] = reveler;
     }
 
+    Mix_Chunk* reveler_inverse = Mix_LoadWAV("data/reveler_inverse.wav");
+    if (!reveler) {
+        std::cerr << "Erreur de chargement de reveler_inverse.wav : " << Mix_GetError() << std::endl;
+    } else {
+        effetSon["reveler_inverse"] = reveler_inverse;
+    }
+
     Mix_Chunk* mine = Mix_LoadWAV("data/mine.wav");
     if (!mine) {
         std::cerr << "Erreur de chargement de mine.wav : " << Mix_GetError() << std::endl;
