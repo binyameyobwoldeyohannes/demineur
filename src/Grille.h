@@ -96,13 +96,23 @@ public:
     bool estDevoilee(int x, int y) const;
     bool aDrapeau(int x, int y) const;
     int getNbCasesRevelee() const;
+    int getNbMinesRevelee() const;
     int getNbDrapeauRestant() const;
+    int getNbDrapeauRestantInverse() const;
     void revelerMine(int x, int y);
     int getXMineTouchee() const;
     int getYMineTouchee() const;
     void incrementationGrille(int increment_largeur,int increment_hauteur,int increment_mines);
     const std::vector<std::pair<int, int>>& getDrapeauxMalPlaces() const;
     void calculerDrapeauxMalPlaces();
+    const std::vector<std::pair<int, int>>& getDrapeauxMalPlacesInverse() const;
+    void calculerDrapeauxMalPlacesInverse();
+    void deplacerMines();
+    void genererGrilleInverse();
+    void EnleverTousDrapeaux();
+    bool estCompleteInverse() const;
+    bool estDansCellulesGenereeDebut(int x, int y) const;
+
 
 
 
@@ -117,11 +127,16 @@ private:
     int hauteur;  // Nombre de lignes
     int nbMines;  // Nombre total de mines dans la grille
     int nbCasesRevelee;
+    int nbMinesRevelee;
     int nbDrapeauRestant;
+    int nbDrapeauRestantInverse;
     bool minesGenerees;
     int xMineTouchee;
     int yMineTouchee;
     vector<std::pair<int, int>> drapeauxMalPlaces;
+    vector<std::pair<int, int>> drapeauxMalPlacesInverse;
+    vector<std::pair<int, int>> cellulesGenereeDebut;
+    int nbCasesGenereeInverse;
 
 
 
@@ -138,6 +153,7 @@ private:
      * @param y Coordonnée y de la cellule.
      */
     void revelerEnCascade(int x, int y);
+    void calculerDrapeauxAdjacents(int x, int y);
 };
 
 #endif // GRILLE_H

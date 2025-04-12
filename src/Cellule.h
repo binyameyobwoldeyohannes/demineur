@@ -51,6 +51,12 @@ public:
      */
     int getAdjacentMines() const;
 
+    /**
+     * @brief Obtient le nombre de drapeaux adjacentes.
+     * @return Nombre de drapeaux dans les cellules voisines.
+     */
+    int getAdjacentDrapeaux() const;
+
     // Mutateurs
 
     /**
@@ -72,6 +78,12 @@ public:
     void setAdjacentMines(int nombre_mine);
 
     /**
+     * @brief Définit le nombre de drapeaux adjacentes.
+     * @param nombre_drapeaux Nombre de drapeaux autour de la cellule.
+     */
+    void setAdjacentDrapeaux(int nombre_drapeaux);
+
+    /**
      * @brief Effectue des tests unitaires sur la classe Cellule.
      */
     static void testRegression();
@@ -81,6 +93,7 @@ private:
     bool devoilee;         // true si la cellule a été révélée
     bool drapeau;          // true si un drapeau est posé sur la cellule
     int adjacentMines;     // Nombre de mines adjacentes à cette cellule
+    int adjacentDrapeaux;     // Nombre de drapeaux adjacentes à cette cellule
 };
 
 #endif // CELLULE_H

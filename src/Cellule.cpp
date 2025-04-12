@@ -26,6 +26,10 @@ int Cellule::getAdjacentMines() const {
     return adjacentMines;
 }
 
+int Cellule::getAdjacentDrapeaux() const {
+    return adjacentDrapeaux;
+}
+
 void Cellule::reveler() {
     if (!drapeau) {
         devoilee = true;
@@ -41,6 +45,11 @@ void Cellule::basculerDrapeau() {
 void Cellule::setAdjacentMines(int nombre_mine) {
     adjacentMines = nombre_mine;
 }
+
+void Cellule::setAdjacentDrapeaux(int nombre_drapeaux) {
+    adjacentDrapeaux = nombre_drapeaux;
+}
+
 
 void Cellule::testRegression() {
     Cellule c1;
@@ -66,6 +75,9 @@ void Cellule::testRegression() {
 
     c2.setAdjacentMines(3);
     assert(c2.getAdjacentMines() == 3);
+
+    c2.setAdjacentDrapeaux(5);
+    assert(c2.getAdjacentDrapeaux() == 5);
 
     cout << "Test de regression Cellule : OK" << endl;
 }
