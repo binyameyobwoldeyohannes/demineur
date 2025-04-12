@@ -56,6 +56,7 @@ public:
     void startChrono();
     void finChrono();
     int getElapsedTime() const;
+    void setElapsedTime(int temps);
     void calculerDimensionsCellules(const Grille &grille);
     int getCelluleLargeur() const;
     int getCelluleHauteur() const;
@@ -63,6 +64,7 @@ public:
     void mettreAJourPos(const Grille& grille);
     const SDL_Rect& getActiverSon() const ;
     const SDL_Rect& getDesactiverSon() const ;
+    const SDL_Rect& getDest_drapeau() const ;
 
 
 private:
@@ -92,6 +94,7 @@ private:
     int horlogeTexte_x;
     int drapeauTexte_x;
     SDL_Rect activerSon,desactiverSon;
+    SDL_Rect dest_drapeau;
     /**
      * @brief Libère les textures chargées.
      */

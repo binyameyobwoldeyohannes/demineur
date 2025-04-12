@@ -13,7 +13,7 @@ using namespace std;
 // Constructeur
 //
 Affichage::Affichage(SDL_Renderer* r)
-    : renderer(r),font(nullptr), startTime(0),chrono(false),elapsedTime(0)
+    : renderer(r),font(nullptr),chrono(false),elapsedTime(-1)
 {
     // Charger la police
     font = TTF_OpenFont("data/arial.ttf", 24);
@@ -173,6 +173,104 @@ void Affichage::loadTextures()
         textures["case_revelee_8_voisins"] = SDL_CreateTextureFromSurface(renderer, surface);
         SDL_FreeSurface(surface);
     }
+    surface = IMG_Load("data/case_revelee_0_voisins_inverse.png");
+    if (!surface)
+    {
+        cerr << "Erreur IMG_Load case_revelee_0_voisins_inverse.png: " << IMG_GetError() << endl;
+    }
+    else
+    {
+        textures["case_revelee_0_voisins_inverse"] = SDL_CreateTextureFromSurface(renderer, surface);
+        SDL_FreeSurface(surface);
+    }
+
+    surface = IMG_Load("data/case_revelee_1_voisins_inverse.png");
+    if (!surface)
+    {
+        cerr << "Erreur IMG_Load case_revelee_1_voisins_inverse.png: " << IMG_GetError() << endl;
+    }
+    else
+    {
+        textures["case_revelee_1_voisins_inverse"] = SDL_CreateTextureFromSurface(renderer, surface);
+        SDL_FreeSurface(surface);
+    }
+
+    surface = IMG_Load("data/case_revelee_2_voisins_inverse.png");
+    if (!surface)
+    {
+        cerr << "Erreur IMG_Load case_revelee_2_voisins_inverse.png: " << IMG_GetError() << endl;
+    }
+    else
+    {
+        textures["case_revelee_2_voisins_inverse"] = SDL_CreateTextureFromSurface(renderer, surface);
+        SDL_FreeSurface(surface);
+    }
+
+    surface = IMG_Load("data/case_revelee_3_voisins_inverse.png");
+    if (!surface)
+    {
+        cerr << "Erreur IMG_Load case_revelee_3_voisins_inverse.png: " << IMG_GetError() << endl;
+    }
+    else
+    {
+        textures["case_revelee_3_voisins_inverse"] = SDL_CreateTextureFromSurface(renderer, surface);
+        SDL_FreeSurface(surface);
+    }
+
+    surface = IMG_Load("data/case_revelee_4_voisins_inverse.png");
+    if (!surface)
+    {
+        cerr << "Erreur IMG_Load case_revelee_4_voisins_inverse.png: " << IMG_GetError() << endl;
+    }
+    else
+    {
+        textures["case_revelee_4_voisins_inverse"] = SDL_CreateTextureFromSurface(renderer, surface);
+        SDL_FreeSurface(surface);
+    }
+
+    surface = IMG_Load("data/case_revelee_5_voisins_inverse.png");
+    if (!surface)
+    {
+        cerr << "Erreur IMG_Load case_revelee_5_voisins_inverse.png: " << IMG_GetError() << endl;
+    }
+    else
+    {
+        textures["case_revelee_5_voisins_inverse"] = SDL_CreateTextureFromSurface(renderer, surface);
+        SDL_FreeSurface(surface);
+    }
+
+    surface = IMG_Load("data/case_revelee_6_voisins_inverse.png");
+    if (!surface)
+    {
+        cerr << "Erreur IMG_Load case_revelee_6_voisins_inverse.png: " << IMG_GetError() << endl;
+    }
+    else
+    {
+        textures["case_revelee_6_voisins_inverse"] = SDL_CreateTextureFromSurface(renderer, surface);
+        SDL_FreeSurface(surface);
+    }
+
+    surface = IMG_Load("data/case_revelee_7_voisins_inverse.png");
+    if (!surface)
+    {
+        cerr << "Erreur IMG_Load case_revelee_7_voisins_inverse.png: " << IMG_GetError() << endl;
+    }
+    else
+    {
+        textures["case_revelee_7_voisins_inverse"] = SDL_CreateTextureFromSurface(renderer, surface);
+        SDL_FreeSurface(surface);
+    }
+
+    surface = IMG_Load("data/case_revelee_8_voisins_inverse.png");
+    if (!surface)
+    {
+        cerr << "Erreur IMG_Load case_revelee_8_voisins_inverse.png: " << IMG_GetError() << endl;
+    }
+    else
+    {
+        textures["case_revelee_8_voisins_inverse"] = SDL_CreateTextureFromSurface(renderer, surface);
+        SDL_FreeSurface(surface);
+    }
 
     // Texture pour la mine
     surface = IMG_Load("data/mine.png");
@@ -297,6 +395,16 @@ void Affichage::loadTextures()
         textures["desactiver_son"] = SDL_CreateTextureFromSurface(renderer, surface);
         SDL_FreeSurface(surface);
     }
+    surface = IMG_Load("data/mine_inverse.png");
+    if (!surface)
+    {
+        cerr << "Erreur IMG_Load mine_inverse.png: " << IMG_GetError() << endl;
+    }
+    else
+    {
+        textures["mine_inverse"] = SDL_CreateTextureFromSurface(renderer, surface);
+        SDL_FreeSurface(surface);
+    }
 }
 
 //
@@ -343,10 +451,16 @@ void Affichage::render(const Grille &grille,const Parametres & parametres)
 
     // Dimensions d'une cellule
     calculerDimensionsCellules(grille);
-
+    if (parametres.getModeJeu()==4 && parametres.getTempsDifficulte()==1) elapsedTime = 60;
+    else if (parametres.getModeJeu()==4 && parametres.getTempsDifficulte()==2) elapsedTime = 180;
+    else if (parametres.getModeJeu()==4 && parametres.getTempsDifficulte()==3) elapsedTime = 300;
+    else elapsedTime = 0;
     if (chrono)
     {
-        elapsedTime = (SDL_GetTicks() - startTime) / 1000;
+
+        if (parametres.getModeJeu()==4)
+            elapsedTime -=(SDL_GetTicks() - startTime) / 1000;
+        else elapsedTime = (SDL_GetTicks() - startTime) / 1000;
     }
 
     mettreAJourPos(grille);
@@ -357,23 +471,39 @@ void Affichage::render(const Grille &grille,const Parametres & parametres)
     // ===== Horloge =====
     SDL_Rect dest_horloge = {horloge_x, haut_y, iconSize, iconSize_y};
     // ===== Drapeaux Restants =====
-    SDL_Rect dest_drapeau = {drapeau_x, haut_y, iconSize, iconSize_y};
+    dest_drapeau = {drapeau_x, haut_y, iconSize, iconSize_y};
     if (parametres.getTheme()==0)
     {
         SDL_RenderCopy(renderer, textures["horloge"], nullptr, &dest_horloge);
     renderText(to_string(elapsedTime) + "s", horlogeTexte_x, haut_y + iconSize_y / 4, noir);
 
 // ===== Score =====
-    renderText("Score: " + to_string(grille.getNbCasesRevelee()) + "/" + to_string(score_max),
-               scoreTexte_x, haut_y + iconSize_y / 4, noir);
+    if (parametres.getModeJeu()==5)
+        {
+            renderText("Score: " + to_string(grille.getNbMinesRevelee()) + "/" + to_string(grille.getNombreMines()),
+                   scoreTexte_x, haut_y + iconSize_y / 4, noir);
+        }
+        else
+        {
+            renderText("Score: " + to_string(grille.getNbCasesRevelee()) + "/" + to_string(score_max),
+                   scoreTexte_x, haut_y + iconSize_y / 4, noir);
+        }
 
 
     SDL_RenderCopy(renderer, textures["drapeau_restants"], nullptr, &dest_drapeau);
-    if (grille.getXMineTouchee() != -1)
+    if (parametres.getModeJeu()==5)
+    {
+        renderText(to_string(grille.getNbDrapeauRestantInverse()), drapeauTexte_x, haut_y + iconSize_y / 4, noir);
+    }
+    else
+    {
+        if (grille.getXMineTouchee() != -1)
         renderText(to_string(grille.getNbDrapeauRestant()-1),drapeauTexte_x, haut_y + iconSize_y / 4, noir);
     else
         renderText(to_string(grille.getNbDrapeauRestant()), drapeauTexte_x, haut_y + iconSize_y / 4, noir);
     }
+    }
+
 
     else if (parametres.getTheme()==1)
     {
@@ -381,15 +511,30 @@ void Affichage::render(const Grille &grille,const Parametres & parametres)
     renderText(to_string(elapsedTime) + "s", horlogeTexte_x, haut_y + iconSize_y / 4, blanc);
 
 // ===== Score =====
-    renderText("Score: " + to_string(grille.getNbCasesRevelee()) + "/" + to_string(score_max),
-               scoreTexte_x, haut_y + iconSize_y / 4, blanc);
+    if (parametres.getModeJeu()==5)
+        {
+            renderText("Score: " + to_string(grille.getNbMinesRevelee()) + "/" + to_string(grille.getNombreMines()),
+                   scoreTexte_x, haut_y + iconSize_y / 4, blanc);
+        }
+        else
+        {
+            renderText("Score: " + to_string(grille.getNbCasesRevelee()) + "/" + to_string(score_max),
+                   scoreTexte_x, haut_y + iconSize_y / 4, blanc);
+        }
 
 
     SDL_RenderCopy(renderer, textures["drapeau_restants_nuit"], nullptr, &dest_drapeau);
-    if (grille.getXMineTouchee() != -1)
+    if (parametres.getModeJeu()==5)
+    {
+        renderText(to_string(grille.getNbDrapeauRestantInverse()), drapeauTexte_x, haut_y + iconSize_y / 4, blanc);
+    }
+    else
+    {
+        if (grille.getXMineTouchee() != -1)
         renderText(to_string(grille.getNbDrapeauRestant()-1),drapeauTexte_x, haut_y + iconSize_y / 4, blanc);
     else
         renderText(to_string(grille.getNbDrapeauRestant()), drapeauTexte_x, haut_y + iconSize_y / 4, blanc);
+    }
     }
 
 
@@ -430,9 +575,15 @@ void Affichage::render(const Grille &grille,const Parametres & parametres)
 
                 // La case est révélée
                 if (grille.contientMine(x, y))
-                {
                     // Afficher une mine
-                    if (grille.getXMineTouchee() == x && grille.getYMineTouchee() == y)
+                {   if (parametres.getModeJeu()==5)
+                    {
+                        SDL_RenderCopy(renderer, textures["mine_inverse"], nullptr, &dest);
+
+                    }
+                    else
+                    {
+                        if (grille.getXMineTouchee() == x && grille.getYMineTouchee() == y)
                     {
                         SDL_RenderCopy(renderer, textures["mine"], nullptr, &dest);
                     }
@@ -440,6 +591,9 @@ void Affichage::render(const Grille &grille,const Parametres & parametres)
                     {
                         SDL_RenderCopy(renderer, textures["mine_apres_touche"], nullptr, &dest);
                     }
+                    }
+
+
 
 
 
@@ -449,6 +603,47 @@ void Affichage::render(const Grille &grille,const Parametres & parametres)
                 {
                     // Afficher la case révélée (vous pouvez superposer le nombre de mines adjacentes ici)                  SDL_RenderCopy(renderer, textures["case_revelee"], nullptr, &dest);
                     // Pour simplifier, on affiche uniquement le fond révélé
+
+                    if (parametres.getModeJeu()==5 && !grille.estDansCellulesGenereeDebut(x, y))
+                    {
+                        if (grille.getAdjacentMines(x,y)==0)
+                    {
+                        SDL_RenderCopy(renderer, textures["case_revelee_0_voisins_inverse"], nullptr, &dest);
+                    }
+                    if (grille.getAdjacentMines(x,y)==1)
+                    {
+                        SDL_RenderCopy(renderer, textures["case_revelee_1_voisins_inverse"], nullptr, &dest);
+
+                    }
+                    if (grille.getAdjacentMines(x,y)==2)
+                    {
+                        SDL_RenderCopy(renderer, textures["case_revelee_2_voisins_inverse"], nullptr, &dest);
+                    }
+                    if (grille.getAdjacentMines(x,y)==3)
+                    {
+                        SDL_RenderCopy(renderer, textures["case_revelee_3_voisins_inverse"], nullptr, &dest);
+                    }
+                    if (grille.getAdjacentMines(x,y)==4)
+                    {
+                        SDL_RenderCopy(renderer, textures["case_revelee_4_voisins_inverse"], nullptr, &dest);
+                    }
+                    if (grille.getAdjacentMines(x,y)==5)
+                    {
+                        SDL_RenderCopy(renderer, textures["case_revelee_5_voisins_inverse"], nullptr, &dest);
+                    }
+                    if (grille.getAdjacentMines(x,y)==6)
+                    {
+                        SDL_RenderCopy(renderer, textures["case_revelee_6_voisins_inverse"], nullptr, &dest);
+                    }
+                    if (grille.getAdjacentMines(x,y)==7)
+                    {
+                        SDL_RenderCopy(renderer, textures["case_revelee_7_voisins_inverse"], nullptr, &dest);
+                    }
+                    if (grille.getAdjacentMines(x,y)==8)
+                    {
+                        SDL_RenderCopy(renderer, textures["case_revelee_8_voisins_inverse"], nullptr, &dest);
+                    }}
+                    else {
                     if (grille.getAdjacentMines(x,y)==0)
                     {
                         SDL_RenderCopy(renderer, textures["case_revelee_0_voisins"], nullptr, &dest);
@@ -484,7 +679,7 @@ void Affichage::render(const Grille &grille,const Parametres & parametres)
                     if (grille.getAdjacentMines(x,y)==8)
                     {
                         SDL_RenderCopy(renderer, textures["case_revelee_8_voisins"], nullptr, &dest);
-                    }
+                    } }
                 }
             }
 
@@ -534,15 +729,18 @@ void Affichage::finChrono()
 {
     if (chrono)
     {
-        startTime = 0;
         chrono = false;
-        elapsedTime=0;
     }
 }
 
 int Affichage::getElapsedTime() const
 {
     return elapsedTime ;
+}
+
+void Affichage::setElapsedTime(int t)
+{
+    elapsedTime=t ;
 }
 
 
@@ -634,6 +832,7 @@ void Affichage::mettreAJourPos(const Grille& grille)
 
 const SDL_Rect& Affichage:: getActiverSon() const { return activerSon; }
 const SDL_Rect& Affichage:: getDesactiverSon() const { return desactiverSon; }
+const SDL_Rect& Affichage:: getDest_drapeau() const { return dest_drapeau; }
 
 
 
