@@ -8,7 +8,7 @@
  * @brief La classe Parametres gère la configuration du jeu de démineur.
  *
  * Elle permet de configurer la difficulté, la taille de la grille, le nombre de mines,
- * le mode de jeu et le thème graphique. Elle offre également des méthodes pour sauvegarder
+ * le mode de jeu, le thème graphique et le son. Elle offre également des méthodes pour sauvegarder
  * et charger la configuration utilisateur.
  */
 class Parametres {
@@ -18,7 +18,7 @@ public:
      * Initialise les paramètres avec des valeurs par défaut.
      */
     Parametres();
-    Parametres(int difficulte, int largeur,int hauteur,int nb,int mode, int t);
+    Parametres(int difficulte, int largeur,int hauteur,int nb,int mode, int t,bool secondeChance, bool audio,int tempsDifficulte);
 
     /**
      * @brief Destructeur.
@@ -95,6 +95,42 @@ public:
      */
     void setTheme(int theme);
 
+    /**
+     * @brief Obtient si il y a une seconde chance ou pas.
+     * @return bool de seconde chance.
+     */
+    bool getSecondeChance() const;
+
+    /**
+     * @brief Définit la seconde chance.
+     * @param secondeChance bool.
+     */
+    void setSecondeChance(bool secondeChance);
+
+    /**
+     * @brief Obtient si il y a une sonou pas.
+     * @return bool de son.
+     */
+    bool getSon() const;
+
+    /**
+     * @brief Définit le son.
+     * @param son bool.
+     */
+    void setSon(bool son);
+
+      /**
+     * @brief Obtient le niveau de difficulté du temps.
+     * @return Niveau de difficulté du temps.
+     */
+    int getTempsDifficulte() const;
+
+    /**
+     * @brief Définit le niveau de difficulté du temps.
+     * @param diff Nouveau niveau de difficulté du temps.
+     */
+    void setTempsDifficulte(int diff);
+
     static void testRegression();
 
 
@@ -104,6 +140,9 @@ private:
     int nbMines;                           ///< Nombre de mines dans la grille.
     int modeJeu;                           ///< Mode de jeu.
     int theme;                             ///< Thème graphique du jeu.
+    bool secondeChance;
+    bool son;
+    int tempsDifficulte;
 };
 
 #endif // PARAMETRES_H

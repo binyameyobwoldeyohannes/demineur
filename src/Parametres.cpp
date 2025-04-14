@@ -9,10 +9,11 @@ using namespace std;
 // Constructeur : Valeurs par défaut
 //
 Parametres::Parametres()
-    : difficulte(1), tailleGrille({9, 9}), nbMines(10), modeJeu(1), theme(0) {}
+    : difficulte(0), tailleGrille({9, 9}), nbMines(10), modeJeu(0), theme(0), secondeChance(true), son(false),tempsDifficulte(0) {}
 
-Parametres::Parametres(int difficulte, int largeur,int hauteur,int nb,int mode, int t)
-    : difficulte(difficulte), tailleGrille({largeur, hauteur}), nbMines(nb), modeJeu(mode), theme(t) {}
+Parametres::Parametres(int difficulte, int largeur,int hauteur,int nb,int mode, int t, bool chance, bool son,int tempsDifficulte)
+    : difficulte(difficulte), tailleGrille({largeur, hauteur}), nbMines(nb), modeJeu(mode), theme(t), secondeChance(chance), son(son),tempsDifficulte(tempsDifficulte)
+     {}
 
 //
 // Destructeur
@@ -34,6 +35,9 @@ void Parametres::load() {
     file >> nbMines;
     file >> modeJeu;
     file >> theme;
+    file >> secondeChance;
+    file >> son;
+    file >> tempsDifficulte;
 
     file.close();
 }
@@ -53,6 +57,10 @@ void Parametres::save() const {
     file << nbMines << endl;
     file << modeJeu << endl;
     file << theme << endl;
+    file << secondeChance << endl;
+    file << son << endl;
+    file << tempsDifficulte << endl;
+
 
     file.close();
 }
@@ -100,6 +108,31 @@ void Parametres::setTheme(int t) {
     theme = t;
 }
 
+bool Parametres::getSecondeChance() const {
+    return secondeChance;
+}
+
+void Parametres::setSecondeChance(bool chance) {
+    secondeChance = chance;
+}
+
+bool Parametres::getSon() const {
+    return son;
+}
+
+void Parametres::setSon(bool s) {
+    son = s;
+}
+
+int Parametres::getTempsDifficulte() const {
+    return tempsDifficulte;
+}
+
+void Parametres::setTempsDifficulte(int diff) {
+    tempsDifficulte = diff;
+}
+
+
 
 void Parametres::testRegression() {
 
@@ -109,6 +142,9 @@ void Parametres::testRegression() {
     p1.setNbMines(40);
     p1.setModeJeu(1);
     p1.setTheme(1);
+    p1.setSecondeChance(true);
+    p1.setSon(true);
+    p1.setTempsDifficulte(2);
 
     // Sauvegarde dans le fichier
     p1.save();
@@ -123,7 +159,10 @@ void Parametres::testRegression() {
     assert(p2.getTailleGrille().second ==18);
     assert(p2.getNbMines() == 40);
     assert(p2.getModeJeu() == 1);
-    assert(p2.getTheme() == 1); */
+    assert(p2.getTheme() == 1);
+    assert(p2.getSecondeChance() == true);
+    assert(p2.getSon() == true);
+    assert(p2.getTempsDifficulte() == 2);*/
 
     cout << "Test de regression Parametres : OK" << endl;
 }
