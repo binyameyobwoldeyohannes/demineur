@@ -1,6 +1,22 @@
 #include "Jeu.h"
 #include "Grille.h"
 #include "Affichage.h"
+#include "Menu.h"
+#include "Niveau.h"
+#include "Competition.h"
+#include "Personalisation.h"
+#include "ParametresMenu.h"
+#include "AffichageFin.h"
+#include "Parametres.h"
+#include "Audio.h"
+#include <iomanip>
+
+#include <SDL2/SDL.h>
+#include <SDL2/SDL_image.h>
+#include <SDL2/SDL_ttf.h>
+#include <SDL2/SDL_mixer.h>
+
+
 
 #include <iostream>
 #include <cassert>  // Pour les assertions
@@ -8,55 +24,27 @@
 
 using namespace std;
 
-// Constructeur du jeu
-Jeu::Jeu()
-    : grille(9, 9, 10),
+// Constructeur du Jeu
+Jeu::Jeu(SDL_Window* window, SDL_Renderer* renderer)
+    : window(window),
+      renderer(renderer), // Initialisation des nouveaux paramï¿½tres
+      grille(9, 9, 10),
       finJeu(false),
       victoire(false),
-      affichage(nullptr) {
-    // Initialiser SDL
-    if (SDL_Init(SDL_INIT_VIDEO) != 0)
-    {
-        cerr << "Erreur SDL_Init: " << SDL_GetError() << endl;
-    }
-    // Initialiser SDL_image pour supporter PNG (ajuste IMG_INIT_* si besoin)
-
-    if (!(IMG_Init(IMG_INIT_PNG) & IMG_INIT_PNG))
-    {
-        cerr << "Erreur IMG_Init: " << IMG_GetError() << endl;
-    }
-    // Initialisation de SDL_ttf
-    if (TTF_Init() == -1)
-    {
-        cerr << "Erreur lors de l'initialisation de SDL_ttf: " << TTF_GetError() << endl;
-    }
-    // Création de la fenêtre
-    window = SDL_CreateWindow("Demineur",
-                              SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED,
-                              640, 480, SDL_WINDOW_SHOWN | SDL_WINDOW_RESIZABLE);
-    if (!window)
-    {
-        cerr << "Erreur lors de la creation de la fenetre: " << SDL_GetError() << endl;
-    }
-
-    // Création du renderer
-    renderer = SDL_CreateRenderer(window, -1, SDL_RENDERER_ACCELERATED | SDL_RENDERER_PRESENTVSYNC);
-    if (!renderer)
-    {
-        cerr << "Erreur lors de la creation du renderer: " << SDL_GetError() << endl;
-    }
+      quitterApplication(false)
+{
+    parametres.load();
 }
 
+// Destructeur
 Jeu::~Jeu()
 {
-
     if (renderer) SDL_DestroyRenderer(renderer);
     if (window) SDL_DestroyWindow(window);
-    IMG_Quit();
-    SDL_Quit();
+
 }
 
-// Démarre une nouvelle partie avec un premier clic
+// Dï¿½marre une nouvelle partie avec un premier clic
 void Jeu::demarrerJeu(int x, int y)
 {
     finJeu = false;
@@ -65,114 +53,304 @@ void Jeu::demarrerJeu(int x, int y)
     cout << "Jeu demarre. Nouvelle grille generee." << endl;
 }
 
-// Vérifie si toutes les cellules non minées sont révélées
+// Vï¿½rifie si toutes les cellules non minï¿½es sont rï¿½vï¿½lï¿½es
 void Jeu::verifierVictoire()
 {
-    if (grille.estComplete())
+    if (parametres.getModeJeu()==5)
     {
-        victoire = true;
-        finJeu = true;
-        cout << "Victoire ! Toutes les cellules sans mine ont ete revelees." << endl;
-    }
-}
-
-// Affiche la grille de jeu en cachant les cases non révélées
-void Jeu::afficherJeu() const
-{
-    cout << "   ";
-    for (int x = 0; x < grille.getLargeur(); ++x)
-        cout << x << " ";
-    cout << endl;
-
-    for (int y = 0; y < grille.getHauteur(); ++y)
-    {
-        cout << y << "  ";
-        for (int x = 0; x < grille.getLargeur(); ++x)
+        if (grille.estCompleteInverse())
         {
-            if (!grille.estDevoilee(x, y))
-            {
-                if (grille.aDrapeau(x, y))
-                {
-                    cout << "D ";
-                }
-                else if (grille.contientMine(x, y) && finJeu)
-                {
-                    cout << "M ";
-                }
-                else
-                {
-                    cout << "# ";
-                }
-            }
-            else if (grille.contientMine(x, y))
-            {
-                cout << "M ";
-            }
-            else
-            {
-                cout << grille.getAdjacentMines(x, y) << " ";
-            }
+            victoire = true;
+            finJeu = true;
+            cout << "Victoire ! Toutes les mines ont ete revelees." << endl;
         }
-        cout << endl;
     }
+    else
+    {
+        if (grille.estComplete())
+        {
+            victoire = true;
+            finJeu = true;
+            cout << "Victoire ! Toutes les cellules sans mine ont ete revelees." << endl;
+        }
+    }
+
 }
 
-void Jeu::jouerAvecAffichage()
+
+
+
+
+void Jeu::lancerJeuAffichage()
 {
-affichage = new Affichage(renderer); // Création de l'affichage
+    Menu menu(window,renderer,parametres);
+    menu.choisirMenu();
+    parametres.setModeJeu(menu.getChoix());
+
+
+    if (parametres.getModeJeu() == 1 || parametres.getModeJeu() == 3 || parametres.getModeJeu() == 4 || parametres.getModeJeu() == 5 )
+    {
+        lancerNiveau();
+    }
+    else if (parametres.getModeJeu() == 2) lancerPersonalisation();
+    else if (parametres.getModeJeu() == 6) lancerParametres();
+}
+
+void Jeu::lancerNiveau()
+{
+    Niveau niveau(window,renderer,parametres);
+    niveau.choisirNiveau();
+    parametres.setDifficulte(niveau.getChoix());
+    if (parametres.getDifficulte()==6) lancerJeuAffichage();
+    else
+    {
+        if (parametres.getModeJeu() == 4) lancerCompetition();
+        else if (parametres.getDifficulte()==1) jouerAvecAffichage(9, 9, 10);
+        else if (parametres.getDifficulte()==2) jouerAvecAffichage(16, 16, 40);
+        else if (parametres.getDifficulte()==3) jouerAvecAffichage(30, 16, 99);
+    }
+
+
+}
+
+void Jeu::lancerCompetition()
+{
+    Competition competition(window,renderer,parametres);
+    competition.choisirTemps();
+    parametres.setTempsDifficulte(competition.getChoix());
+    if (parametres.getTempsDifficulte()==1 || parametres.getTempsDifficulte()==2 || parametres.getTempsDifficulte()==3)
+    {
+        if (parametres.getDifficulte()==1) jouerAvecAffichage(9, 9, 10);
+        else if (parametres.getDifficulte()==2) jouerAvecAffichage(16, 16, 40);
+        else if (parametres.getDifficulte()==3) jouerAvecAffichage(30, 16, 99);
+    }
+
+    else if (parametres.getTempsDifficulte()==6) lancerNiveau();
+}
+
+void Jeu::lancerPersonalisation()
+{
+    Personalisation personalisation(window,renderer,parametres);
+    personalisation.choisirPersonalisation();
+    if (personalisation.getChoixRevenir()) lancerJeuAffichage();
+    else if (personalisation.getChoixLargeur()!= -1 && personalisation.getChoixHauteur()!=-1 && personalisation.getChoixMines()!=-1 )
+    {
+        parametres.setTailleGrille({personalisation.getChoixLargeur(),personalisation.getChoixHauteur()});
+        parametres.setNbMines(personalisation.getChoixMines());
+        parametres.save();
+        jouerAvecAffichage(personalisation.getChoixLargeur(),personalisation.getChoixHauteur(), personalisation.getChoixMines());
+    }
+
+
+}
+
+void Jeu::lancerParametres()
+{
+    ParametresMenu parametresMenu(window,renderer,parametres);
+    parametresMenu.choisirParametres();
+    parametres.load();
+    if (parametresMenu.getChoixRevenir()) lancerJeuAffichage();
+
+}
+
+
+
+
+void Jeu::jouerAvecAffichage(int largeur, int hauteur, int mines)
+{
+    finJeu = false;
+    victoire = false;
+    bool quitter = false;
+    bool pleinEcran = false;
+    Affichage affichage(renderer);
+    grille = Grille(largeur, hauteur, mines);
+    int l_taille, h_taille;
+    SDL_GetRendererOutputSize(renderer, &l_taille, &h_taille);
+    secondeChance=parametres.getSecondeChance();
+    if (parametres.getModeJeu()==5)
+    {
+        grille.genererGrilleInverse();
+        affichage.startChrono();
+    }
+
+    if (l_taille < 1125 && h_taille < 1005)
+    {
+        redimensionnerJeu();
+    }
+    else
+    {
+        pleinEcran = true;
+    }
+
     bool premierClic = true;
     SDL_Event event;
 
-    while (!finJeu)
+    while (!finJeu && !quitter && !quitterApplication)
     {
+        if (parametres.getModeJeu()==4)
+        {
+            if (affichage.getElapsedTime()==0) finJeu=true;
+        }
         while (SDL_PollEvent(&event))
         {
             if (event.type == SDL_QUIT)
             {
-                finJeu = true;
+                quitter = true;
+                quitterApplication = true;
                 break;
             }
-
-
+            if (event.type == SDL_KEYDOWN)
+            {
+                if (event.key.keysym.sym == SDLK_F11)
+                {
+                    basculerPleinecran();
+                }
+            }
+            if (event.type == SDL_WINDOWEVENT)
+            {
+                if (event.window.event == SDL_WINDOWEVENT_RESIZED)
+                {
+                    if (pleinEcran)
+                    {
+                        redimensionnerJeu();
+                        pleinEcran = false;
+                    }
+                }
+            }
 
             if (event.type == SDL_MOUSEBUTTONDOWN)
             {
                 int x, y;
+                int celluleLargeur = affichage.getCelluleLargeur();
+                int celluleHauteur = affichage.getCelluleHauteur();
+                int marge = affichage.getMarge();
+
                 SDL_GetMouseState(&x, &y);
-                int largeur_click = x / 32, hauteur_click = y / 32;
-
-                if (largeur_click >= 0 && largeur_click < grille.getLargeur() && hauteur_click >= 0 && hauteur_click < grille.getHauteur())
+                SDL_Point clic = {x, y};
+                if (parametres.getSon())
                 {
-
-
-                    if (event.button.button == SDL_BUTTON_LEFT)
+                    if (SDL_PointInRect(&clic, &affichage.getDesactiverSon()))
                     {
-                        if (grille.aDrapeau(largeur_click, hauteur_click))
-                        {
-                            cout << "Vous ne pouvez pas révéler une case avec un drapeau !" << endl;
-                        }
-                        else
-                        {
-                            if (premierClic)
-                            {
-                                demarrerJeu(largeur_click, hauteur_click);
-                                affichage->startChrono();
-
-                                premierClic = false;
-                            }
-                            if (grille.revelerCase(largeur_click, hauteur_click) && !grille.aDrapeau(largeur_click, hauteur_click))
-                            {
-                                finJeu = true;
-
-                                grille.revelerMine(largeur_click,hauteur_click);
-
-                                cout << "BOOM ! Vous avez touché une mine. Partie terminée." << endl;
-                            }
-                        }
+                        parametres.setSon(false);
+                        parametres.save();
                     }
-                    else if (event.button.button == SDL_BUTTON_RIGHT)
+                }
+                else
+                {
+                    if (SDL_PointInRect(&clic, &affichage.getActiverSon()))
                     {
-                        grille.basculerDrapeau(largeur_click, hauteur_click);
+                        audio.jouerSon("clic");
+                        parametres.setSon(true);
+                        parametres.save();
+                    }
+                }
+                if (SDL_PointInRect(&clic, &affichage.getDest_drapeau()))
+                {
+                    if (parametres.getSon())
+                        audio.jouerSon("clic");
+                    grille.EnleverTousDrapeaux();
+                }
+
+                if (y >= marge)
+                {
+                    int largeur_click = x / celluleLargeur;
+                    int hauteur_click = (y - marge) / celluleHauteur;
+
+                    if (largeur_click >= 0 && largeur_click < grille.getLargeur() && hauteur_click >= 0 && hauteur_click < grille.getHauteur())
+                    {
+                        bool etaitDevoilee = grille.estDevoilee(largeur_click, hauteur_click);
+                        if (event.button.button == SDL_BUTTON_LEFT)
+                        {
+
+                            if (grille.aDrapeau(largeur_click, hauteur_click))
+                            {
+                                cout << "Vous ne pouvez pas rï¿½vï¿½ler une case avec un drapeau !" << endl;
+                            }
+                            else
+                            {
+                                if (parametres.getModeJeu()==5)
+                                {
+                                    if (grille.estDevoilee(largeur_click,hauteur_click)) continue;
+
+                                    if (grille.revelerCase(largeur_click, hauteur_click) && !grille.aDrapeau(largeur_click, hauteur_click) && !etaitDevoilee)
+                                    {
+                                        if (parametres.getSon())
+                                            audio.jouerSon("mine");
+                                        cout<<"Mine! Bravo!"<<endl;
+
+                                    }
+                                    else if (!grille.revelerCase(largeur_click, hauteur_click) && !grille.aDrapeau(largeur_click, hauteur_click) && !etaitDevoilee)
+                                    {
+                                        if (parametres.getSon())
+                                            audio.jouerSon("reveler_inverse");
+                                        if (secondeChance)
+                                        {
+                                            secondeChance=false;
+                                        }
+                                        else
+                                        {
+                                            finJeu = true;
+
+                                        }
+                                    }
+
+
+                                }
+                                else
+                                {
+                                    if (premierClic)
+                                    {
+                                        demarrerJeu(largeur_click, hauteur_click);
+                                        premierClic = false;
+                                        affichage.startChrono();
+                                    }
+                                    if (parametres.getModeJeu()==3 && grille.estDevoilee(largeur_click,hauteur_click)) continue;
+                                    if (grille.revelerCase(largeur_click, hauteur_click) && !grille.aDrapeau(largeur_click, hauteur_click))
+                                    {
+                                        if (parametres.getSon())
+                                            audio.jouerSon("mine");
+                                        if (secondeChance)
+                                        {
+                                            secondeChance=false;
+                                        }
+                                        else
+                                        {
+                                            finJeu = true;
+
+                                            grille.revelerMine(largeur_click, hauteur_click);
+                                            cout << "BOOM ! Vous avez touchï¿½ une mine. Partie terminï¿½e." << endl;
+                                        }
+                                    }
+                                    else
+                                    {
+                                        if (parametres.getSon())
+                                        {
+                                            if (!etaitDevoilee) audio.jouerSon("reveler");
+                                        }
+
+                                        if (parametres.getModeJeu()==3)
+                                            grille.deplacerMines();
+                                    }
+                                }
+                            }
+                        }
+                        else if (event.button.button == SDL_BUTTON_RIGHT)
+                        {
+                            if (!grille.estDevoilee(largeur_click,hauteur_click))
+                            {
+                                grille.basculerDrapeau(largeur_click, hauteur_click);
+                                if (grille.aDrapeau(largeur_click, hauteur_click))
+                                {
+                                    if (parametres.getSon())
+                                        audio.jouerSon("mettre_drapeau");
+                                }
+                                else
+                                {
+                                    if (parametres.getSon())
+                                        audio.jouerSon("enlever_drapeau");
+                                }
+                            }
+                        }
                     }
                 }
             }
@@ -180,114 +358,180 @@ affichage = new Affichage(renderer); // Création de l'affichage
 
         verifierVictoire();
 
-        if (affichage)
-        {
-            affichage->render(grille);
-        }
-        SDL_Delay(10);
-    }
+        affichage.render(grille,parametres);
 
-    // Nettoyage de la mémoire
+    }
     if (finJeu)
     {
-        SDL_Delay(3000);
-        delete affichage;
-        affichage = nullptr;
+        int temps = affichage.getElapsedTime();
+        affichage.finChrono();
+        finirJeu(victoire, temps);
     }
 
 
-
-    if (victoire)
-    {
-        cout << "Félicitations ! Vous avez gagné !" << endl;
-    }
 }
 
 
 
-void Jeu::jouerEnConsole()
+void Jeu::finirJeu(bool gagner, int temps)
 {
-    int x, y;
-    char action;
-    bool premierClic = true;
-
-    while (!finJeu)
+    AffichageFin affichageFin(renderer);
+    bool quitter = false;
+    SDL_Event event;
+    int choix=0;
+    bool pleinEcran = false;
+    int windowWidth, windowHeight;
+    SDL_GetRendererOutputSize(renderer, &windowWidth, &windowHeight);
+    if (windowWidth < 1125 && windowHeight < 1005)
     {
-        afficherJeu();
-        cout << "Entrez une action (R pour reveler, D pour drapeau, Q pour quitter) suivie des coordonnees x y : ";
-        cin >> action;
-        if (action == 'Q' || action == 'q')
-        {
-            cout << "Partie abandonnee." << endl;
-            break;
-        }
-        cin >> x >> y;
-
-        if (x < 0 || x >= grille.getLargeur() || y < 0 || y >= grille.getHauteur())
-        {
-            cout << "Coordonnees invalides. Reessayez." << endl;
-            continue;
-        }
-
-        if (action == 'R' || action == 'r')
-        {
-            if (grille.aDrapeau(x, y))
-            {
-                cout << "Vous ne pouvez pas reveler une case avec un drapeau !" << endl;
-                continue;
-            }
-            if (premierClic)
-            {
-                demarrerJeu(x, y);
-                premierClic = false;
-            }
-            if (grille.revelerCase(x, y) && !grille.aDrapeau(x, y))
-            {
-                finJeu = true;
-                afficherJeu();
-                cout << "BOOM ! Vous avez touche une mine. Partie terminee." << endl;
-            }
-            verifierVictoire();
-        }
-        else if (action == 'D' || action == 'd')
-        {
-            grille.basculerDrapeau(x, y);
-        }
-        else
-        {
-            cout << "Action invalide. Utilisez R pour reveler ou D pour drapeau." << endl;
-        }
+        redimensionnerJeu();
+    }
+    else
+    {
+        pleinEcran = true;
     }
 
+    while (!quitter && !quitterApplication)
+    {
+
+        while (SDL_PollEvent(&event))
+        {
+            if (event.type == SDL_QUIT)
+            {
+                quitter = true;
+                quitterApplication = true;
+                break;
+            }
+            else if (event.type == SDL_KEYDOWN)
+            {
+                if (event.key.keysym.sym == SDLK_F11)
+                {
+                    basculerPleinecran();
+                }
+            }
+            else if (event.type == SDL_WINDOWEVENT)
+            {
+                if (event.window.event == SDL_WINDOWEVENT_RESIZED)
+                {
+                    if (pleinEcran)
+                    {
+                        redimensionnerJeu();
+                        pleinEcran = false;
+                    }
+                }
+            }
+            else if (event.type == SDL_MOUSEBUTTONDOWN && event.button.button == SDL_BUTTON_LEFT)
+            {
+                int x, y;
+                SDL_GetMouseState(&x, &y);
+                SDL_Point clic = {x, y};
+
+                if (SDL_PointInRect(&clic, &affichageFin.getDest_rejouer()))
+                {
+                    choix=1;
+                    if (parametres.getSon()) audio.jouerSon("clic");
+                    quitter = true;
+                }
+                else if (SDL_PointInRect(&clic, &affichageFin.getDest_menu()))
+                {
+
+                    choix=2;
+                    if (parametres.getSon()) audio.jouerSon("clic");
+                    quitter = true;
+                }
+            }
+        }
+
+
+        affichageFin.render(grille, gagner, temps,parametres);
+    }
+
+
+    if (choix==1) reJouer();
+    if (choix==2) lancerJeuAffichage();
 }
 
 
-// Test de régression
-void Jeu::testRegression()
+void Jeu::reJouer()
 {
-    Jeu testJeu,testJeu1,testJeu2;
-    assert(!testJeu.finJeu);
-    assert(!testJeu.victoire);
-    testJeu.demarrerJeu(0, 0);
-    assert(testJeu.finJeu == false);
-    assert(testJeu.victoire == false);
-    testJeu1.grille.basculerDrapeau(2, 2);
-    assert(testJeu1.grille.aDrapeau(2,2) == true);
-    testJeu1.grille.basculerDrapeau(2, 2);
-    assert(testJeu1.grille.aDrapeau(2,2) == false);
-
-    for (int y = 0; y < testJeu2.grille.getHauteur(); ++y)
+    if (parametres.getModeJeu()==1 || parametres.getModeJeu()==3 || parametres.getModeJeu()==4 || parametres.getModeJeu()==5)
     {
-        for (int x = 0; x < testJeu2.grille.getLargeur(); ++x)
+        if (parametres.getDifficulte()==1)
         {
-            if (!testJeu2.grille.contientMine(x,y))
-            {
-                testJeu2.grille.revelerCase(x,y);
-            }
+            jouerAvecAffichage(9,9,10);
+
         }
+        else if (parametres.getDifficulte()==2)
+        {
+            jouerAvecAffichage(16,16,40);
+
+        }
+        else if (parametres.getDifficulte()==3)
+        {
+            jouerAvecAffichage(30,16,99);
+
+        }
+
     }
-    testJeu2.verifierVictoire();
-    assert(testJeu2.victoire == true);
-    assert(testJeu2.finJeu == true);
-    cout << "Test de regression Jeu : OK" << endl;
+    if (parametres.getModeJeu()==2)
+    {
+        jouerAvecAffichage(parametres.getTailleGrille().first,parametres.getTailleGrille().second,parametres.getNbMines());
+
+    }
 }
+
+
+
+
+
+
+
+
+void Jeu::basculerPleinecran()
+{
+    Uint32 flags = SDL_GetWindowFlags(window);
+    if (flags & SDL_WINDOW_FULLSCREEN_DESKTOP)
+    {
+        // Sortir du plein ï¿½cran
+        SDL_SetWindowFullscreen(window, 0);
+        cout << "Passage en mode fenï¿½trï¿½" << endl;
+    }
+    else
+    {
+        // Repasser en plein ï¿½cran
+        SDL_SetWindowFullscreen(window, SDL_WINDOW_FULLSCREEN_DESKTOP);
+        cout << "Passage en plein ï¿½cran" << endl;
+    }
+}
+
+void Jeu::redimensionnerJeu()
+{
+
+
+
+    int taille_ecran_largeur = grille.getLargeur() * 32;
+    int taille_ecran_hauteur = grille.getHauteur() * 40;
+    int taille_ecran_largeur_minimale = 224;
+    int taille_ecran_hauteur_minimale = 280;
+    if (grille.getLargeur() < 7 && grille.getHauteur() < 7)
+    {
+        SDL_SetWindowSize(window, taille_ecran_largeur_minimale, taille_ecran_hauteur_minimale);
+    }
+    else if (grille.getLargeur() < 7)
+    {
+        SDL_SetWindowSize(window, taille_ecran_largeur_minimale, taille_ecran_hauteur);
+    }
+    else if (grille.getHauteur() < 7)
+    {
+        SDL_SetWindowSize(window, taille_ecran_largeur, taille_ecran_hauteur_minimale);
+    }
+    else
+    {
+        SDL_SetWindowSize(window, taille_ecran_largeur, taille_ecran_hauteur);
+    }
+}
+
+
+
+
+

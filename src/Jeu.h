@@ -3,10 +3,19 @@
 
 #include "Grille.h"
 #include "Affichage.h"
+#include "Menu.h"
+#include "Niveau.h"
+#include "Competition.h"
+#include "Personalisation.h"
+#include "AffichageFin.h"
+#include "Parametres.h"
+#include "ParametresMenu.h"
+#include "Audio.h"
 #include <iostream>
+using namespace std;
 
 /**
- * @brief La classe Jeu gère le déroulement complet d'une partie de démineur.
+ * @brief La classe Jeu gï¿½re le dï¿½roulement complet d'une partie de dï¿½mineur.
  */
 class Jeu {
 public:
@@ -14,7 +23,7 @@ public:
      * @brief Constructeur du jeu.
      * Initialise les composants de base.
      */
-    Jeu();
+    Jeu(SDL_Window* window, SDL_Renderer* renderer);
 
     /**
      * @brief Destructeur du jeu.
@@ -22,45 +31,45 @@ public:
     ~Jeu();
 
     /**
-     * @brief Démarre une nouvelle partie avec un premier clic sécurisé.
-     * @param x Coordonnée x du premier clic.
-     * @param y Coordonnée y du premier clic.
+     * @brief Dï¿½marre une nouvelle partie avec un premier clic sï¿½curisï¿½.
+     * @param x Coordonnï¿½e x du premier clic.
+     * @param y Coordonnï¿½e y du premier clic.
      */
     void demarrerJeu(int x, int y);
 
     /**
-     * @brief Met à jour l'état du jeu.
-     * Traite la boucle principale en combinant la gestion des événements,
-     * la mise à jour de la grille et l'affichage.
+     * @brief Met ï¿½ jour l'ï¿½tat du jeu.
+     * Traite la boucle principale en combinant la gestion des ï¿½vï¿½nements,
+     * la mise ï¿½ jour de la grille et l'affichage.
      */
     void update();
 
     /**
-     * @brief Vérifie si les conditions de victoire sont remplies.
-     * Met à jour l'état de victoire.
+     * @brief Vï¿½rifie si les conditions de victoire sont remplies.
+     * Met ï¿½ jour l'ï¿½tat de victoire.
      */
     void verifierVictoire();
 
     /**
-     * @brief Génère une nouvelle grille de jeu.
+     * @brief Gï¿½nï¿½re une nouvelle grille de jeu.
      */
     void genererGrille();
 
     /**
-     * @brief Gère la fin de la partie.
-     * Met à jour l'état de fin de jeu et déclenche les actions associées.
+     * @brief Gï¿½re la fin de la partie.
+     * Met ï¿½ jour l'ï¿½tat de fin de jeu et dï¿½clenche les actions associï¿½es.
      */
-    void finirJeu();
+    void finirJeu(bool gagner, int temps);
 
     /**
-     * @brief Affiche l'état actuel du jeu.
+     * @brief Affiche l'ï¿½tat actuel du jeu.
      * Peut inclure l'affichage de la grille, du score, etc.
      */
     void afficherJeu() const;
 
     /**
-     * @brief Traite les événements utilisateur.
-     * Délègue la gestion aux composants EventHandler et Parametres si nécessaire.
+     * @brief Traite les ï¿½vï¿½nements utilisateur.
+     * Dï¿½lï¿½gue la gestion aux composants EventHandler et Parametres si nï¿½cessaire.
      */
     void gererEvenements();
 
@@ -70,29 +79,48 @@ public:
     void jouerAudio() const;
 
     /**
-     * @brief Permet de jouer au démineur directement dans la console.
-     * L'utilisateur peut révéler des cases et poser des drapeaux.
+     * @brief Permet de jouer au dï¿½mineur directement dans la console.
+     * L'utilisateur peut rï¿½vï¿½ler des cases et poser des drapeaux.
      */
     void jouerEnConsole();
 
     /**
-     * @brief Teste les fonctionnalités principales de la classe Jeu.
+     * @brief Teste les fonctionnalitï¿½s principales de la classe Jeu.
      */
     static void testRegression();
 
 
     // Nouvelle fonction pour jouer avec l'affichage graphique
-void jouerAvecAffichage();
+void jouerAvecAffichage (int largeur, int hauteur, int mines);
+void lancerNiveau();
+void lancerCompetition();
+void lancerJeuConsole();
+void lancerJeuAffichage();
+void lancerParametres();
+void basculerPleinecran();
+void lancerPersonalisation();
+void reJouer();
+void redimensionnerJeu();
+
+
+
 
 
 
 private:
-    SDL_Window* window;                        ///< Pointeur sur la fenêtre SDL
+    SDL_Window* window;                        ///< Pointeur sur la fenï¿½tre SDL
     SDL_Renderer* renderer;                    ///< Pointeur sur le renderer SDL
-    Grille grille;        // La grille du démineur.
-    bool finJeu;          // Indique si la partie est terminée.
-    bool victoire;        // Indique si le joueur a gagné la partie.
-    Affichage* affichage;
+    Grille grille;        // La grille du dï¿½mineur.
+    bool finJeu;          // Indique si la partie est terminï¿½e.
+    bool victoire;        // Indique si le joueur a gagnï¿½ la partie.
+    Parametres parametres;
+    bool quitterApplication;
+    Audio audio;
+    bool secondeChance;
+
+
+
+
 
 };
 
