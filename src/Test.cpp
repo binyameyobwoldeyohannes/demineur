@@ -1,9 +1,10 @@
 #include "Cellule.h"
 #include "Grille.h"
 #include "Jeu.h"
+#include "JeuConsole.h"
 #include "Affichage.h"
-#include <SDL2/SDL.h>
-#include <SDL2/SDL_image.h>
+#include "Parametres.h"
+
 #include <iostream>
 #include <cassert>
 
@@ -12,9 +13,10 @@ using namespace std;
 int main (void)
 {
     Cellule::testRegression();
-    Grille::testRegression();
-    Jeu::testRegression();
-    Jeu demineurConsole;
-    demineurConsole.jouerEnConsole();
+   Grille::testRegression();
+    JeuConsole::testRegression();
+    Parametres::testRegression();
+    JeuConsole demineurConsole;
+    demineurConsole.lancerJeuConsole();
     return 0;
 }
