@@ -2,99 +2,104 @@
 #define CELLULE_H
 
 /**
- * @brief La classe Cellule reprÈsente une cellule dans la grille du dÈmineur.
+ * @brief La classe Cellule repr√©sente une cellule dans la grille du d√©mineur.
+ * Elle contient des informations sur son √©tat (r√©v√©l√©e, drapeau, mine) et ses voisins.
  */
 class Cellule {
 public:
     // Constructeurs et destructeur
 
     /**
-     * @brief Constructeur par dÈfaut.
-     * CrÈe une cellule sans mine.
+     * @brief Constructeur par d√©faut.
+     * Cr√©e une cellule sans mine et sans drapeau.
      */
     Cellule();
 
     /**
-     * @brief Constructeur avec paramËtre.
-     * @param estMine Indique si la cellule contient une mine.
+     * @brief Constructeur avec param√®tres.
+     * @param estMine Indique si la cellule contient une mine (true si mine, false sinon).
+     * @param aDrapeau Indique si la cellule est marqu√©e avec un drapeau (true si drapeau, false sinon).
      */
-    explicit Cellule(bool estMine,bool aDrapeau);
+    explicit Cellule(bool estMine, bool aDrapeau);
 
     /**
      * @brief Destructeur de la classe Cellule.
+     * Lib√®re les ressources associ√©es √† la cellule, le cas √©ch√©ant.
      */
     ~Cellule();
 
     // Accesseurs
 
     /**
-     * @brief VÈrifie si la cellule est rÈvÈlÈe.
-     * @return true si la cellule est rÈvÈlÈe, false sinon.
+     * @brief V√©rifie si la cellule est r√©v√©l√©e.
+     * @return true si la cellule est r√©v√©l√©e, false sinon.
      */
     bool estDevoilee() const;
 
     /**
-     * @brief VÈrifie si la cellule est marquÈe d'un drapeau.
-     * @return true si la cellule est marquÈe, false sinon.
+     * @brief V√©rifie si la cellule est marqu√©e d'un drapeau.
+     * @return true si la cellule est marqu√©e, false sinon.
      */
     bool aDrapeau() const;
 
     /**
-     * @brief VÈrifie si la cellule contient une mine.
+     * @brief V√©rifie si la cellule contient une mine.
      * @return true si la cellule contient une mine, false sinon.
      */
     bool contientMine() const;
 
     /**
      * @brief Obtient le nombre de mines adjacentes.
-     * @return Nombre de mines dans les cellules voisines.
+     * @return Le nombre de mines dans les cellules voisines (0 ou plus).
      */
     int getAdjacentMines() const;
 
     /**
-     * @brief Obtient le nombre de drapeaux adjacentes.
-     * @return Nombre de drapeaux dans les cellules voisines.
+     * @brief Obtient le nombre de drapeaux adjacents.
+     * @return Le nombre de drapeaux dans les cellules voisines (0 ou plus).
      */
     int getAdjacentDrapeaux() const;
 
     // Mutateurs
 
     /**
-     * @brief RÈvËle la cellule.
-     * Si la cellule contient une mine ou si elle est dÈj‡ rÈvÈlÈe, la mÈthode met ‡ jour l'Ètat en consÈquence.
+     * @brief R√©v√®le la cellule.
+     * Si la cellule contient une mine ou si elle est d√©j√† r√©v√©l√©e, la m√©thode met √† jour l'√©tat en cons√©quence.
      */
     void reveler();
 
     /**
-     * @brief Bascule l'Ètat du drapeau sur la cellule.
-     * Si la cellule est dÈj‡ marquÈe, le drapeau est retirÈ. Sinon, il est posÈ.
+     * @brief Bascule l'√©tat du drapeau sur la cellule.
+     * Si la cellule est d√©j√† marqu√©e, le drapeau est retir√©. Sinon, il est pos√©.
      */
     void basculerDrapeau();
 
     /**
-     * @brief DÈfinit le nombre de mines adjacentes.
-     * @param nombre_mine Nombre de mines autour de la cellule.
+     * @brief D√©finit le nombre de mines adjacentes.
+     * @param nombre_mine Le nombre de mines autour de la cellule.
+     * @note Cette m√©thode modifie l'√©tat interne de la cellule en enregistrant le nombre de mines adjacentes.
      */
     void setAdjacentMines(int nombre_mine);
 
     /**
-     * @brief DÈfinit le nombre de drapeaux adjacentes.
-     * @param nombre_drapeaux Nombre de drapeaux autour de la cellule.
+     * @brief D√©finit le nombre de drapeaux adjacents.
+     * @param nombre_drapeaux Le nombre de drapeaux autour de la cellule.
+     * @note Cette m√©thode modifie l'√©tat interne de la cellule en enregistrant le nombre de drapeaux adjacents.
      */
     void setAdjacentDrapeaux(int nombre_drapeaux);
 
     /**
      * @brief Effectue des tests unitaires sur la classe Cellule.
+     * Cette m√©thode v√©rifie si les fonctions de la classe Cellule se comportent comme pr√©vu.
      */
     static void testRegression();
 
 private:
     bool estMine;          // true si la cellule contient une mine
-    bool devoilee;         // true si la cellule a ÈtÈ rÈvÈlÈe
-    bool drapeau;          // true si un drapeau est posÈ sur la cellule
-    int adjacentMines;     // Nombre de mines adjacentes ‡ cette cellule
-    int adjacentDrapeaux;     // Nombre de drapeaux adjacentes ‡ cette cellule
+    bool devoilee;         // true si la cellule a √©t√© r√©v√©l√©e
+    bool drapeau;          // true si un drapeau est pos√© sur la cellule
+    int adjacentMines;     // Nombre de mines adjacentes √† cette cellule
+    int adjacentDrapeaux;  // Nombre de drapeaux adjacents √† cette cellule
 };
 
 #endif // CELLULE_H
-
