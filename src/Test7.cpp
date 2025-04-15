@@ -1,3 +1,4 @@
+#define SDL_MAIN_HANDLED
 #include "AffichagePersonalisation.h"
 #include "Personalisation.h"
 #include "Grille.h"

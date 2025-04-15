@@ -1,3 +1,4 @@
+#define SDL_MAIN_HANDLED
 #include "AffichageCompetition.h"
 #include "Competition.h"
 #include "Parametres.h"

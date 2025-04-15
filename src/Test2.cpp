@@ -1,3 +1,4 @@
+#define SDL_MAIN_HANDLED
 #include "Affichage.h"
 #include "AffichageParametresMenu.h"
 #include "AffichageFin.h"

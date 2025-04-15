@@ -1,3 +1,4 @@
+#define SDL_MAIN_HANDLED
 #include "AffichageNiveau.h"
 #include "Niveau.h"
 #include "Parametres.h"

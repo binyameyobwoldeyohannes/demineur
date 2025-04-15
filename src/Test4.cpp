@@ -1,3 +1,4 @@
+#define SDL_MAIN_HANDLED
 #include "Cellule.h"
 #include "Grille.h"
 #include "Jeu.h"

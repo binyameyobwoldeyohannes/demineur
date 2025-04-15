@@ -1,3 +1,4 @@
+#define SDL_MAIN_HANDLED
 #include "Cellule.h"
 #include "Grille.h"
 #include "Jeu.h"
@@ -5,12 +6,13 @@
 #include "Affichage.h"
 #include "Parametres.h"
 
+
 #include <iostream>
 #include <cassert>
 
 using namespace std;
 
-int main (void)
+int main(void)
 {
     Cellule::testRegression();
    Grille::testRegression();
