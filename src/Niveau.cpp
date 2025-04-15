@@ -25,8 +25,6 @@ Niveau::Niveau(SDL_Window* window, SDL_Renderer* renderer,const Parametres & par
 // Destructeur
 Niveau::~Niveau()
 {
-if (renderer) SDL_DestroyRenderer(renderer);
-    if (window) SDL_DestroyWindow(window);
 
 }
 

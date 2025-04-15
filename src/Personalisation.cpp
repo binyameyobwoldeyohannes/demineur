@@ -30,8 +30,7 @@ Personalisation::Personalisation(SDL_Window* window, SDL_Renderer* renderer,Para
 // Destructeur
 Personalisation::~Personalisation()
 {
-if (renderer) SDL_DestroyRenderer(renderer);
-    if (window) SDL_DestroyWindow(window);
+
 
 }
 

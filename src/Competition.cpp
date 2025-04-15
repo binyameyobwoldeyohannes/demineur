@@ -25,8 +25,7 @@ Competition::Competition(SDL_Window* window, SDL_Renderer* renderer,const Parame
 // Destructeur
 Competition::~Competition()
 {
-if (renderer) SDL_DestroyRenderer(renderer);
-    if (window) SDL_DestroyWindow(window);
+
 
 }
 

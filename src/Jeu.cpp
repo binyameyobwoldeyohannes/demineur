@@ -39,8 +39,7 @@ Jeu::Jeu(SDL_Window* window, SDL_Renderer* renderer)
 // Destructeur
 Jeu::~Jeu()
 {
-    if (renderer) SDL_DestroyRenderer(renderer);
-    if (window) SDL_DestroyWindow(window);
+
 
 }
 

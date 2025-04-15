@@ -143,41 +143,37 @@ void AffichagePersonalisation::loadTextures()
 }
 
 void AffichagePersonalisation::renderText(const string &text, int x, int y, SDL_Color color) {
-    // Nettoyage préventif de l'ancienne texture
-    auto it = textures.find("affichage_texte");
-    if (it != textures.end()) {
-        SDL_DestroyTexture(it->second);
-        textures.erase(it);
+    if (!font) {
+        cerr << "Erreur lors du chargement de la police: "<< endl;
+        return;
     }
 
-    // Création de la surface
     SDL_Surface* surface = TTF_RenderText_Solid(font, text.c_str(), color);
     if (!surface) {
-        cerr << "Erreur création surface texte: " << TTF_GetError() << endl;
+        cerr << "Erreur creation surface texte: "<< TTF_GetError() << endl;
         return;
     }
 
-    // Création de la texture
+    int textWidth = surface->w;
+    int textHeight = surface->h;
+
     SDL_Texture* texture = SDL_CreateTextureFromSurface(renderer, surface);
-    SDL_FreeSurface(surface); // Libération IMMÉDIATE de la surface
+    SDL_FreeSurface(surface);
 
     if (!texture) {
-        cerr << "Erreur création texture texte: " << SDL_GetError() << endl;
+        cerr << "Erreur creation texture texte: " << SDL_GetError() << endl;
         return;
     }
 
-    // Mise à jour de la map
-    textures["affichage_texte"] = texture;
-
-    // Rendu
-    SDL_Rect dest = {x, y, surface->w, surface->h};
+    SDL_Rect dest = {x, y, textWidth, textHeight};
     SDL_RenderCopy(renderer, texture, nullptr, &dest);
+    SDL_DestroyTexture(texture); // Clean up texture
 }
 
 
 void AffichagePersonalisation::calculerBoutons(int windowWidth, int windowHeight)
 {
-    // Recalculer uniquement si la taille a changé
+    // Recalculer uniquement si la taille a changï¿½
     if (windowWidth != ancienneLargeurFenetre || windowHeight != ancienneHauteurFenetre) {
         ancienneLargeurFenetre = windowWidth;
         ancienneHauteurFenetre = windowHeight;
@@ -187,7 +183,7 @@ void AffichagePersonalisation::calculerBoutons(int windowWidth, int windowHeight
         taille_charger_jouer = windowWidth / 8;
         espacement = windowWidth / 50;
 
-        // Positions ajustées
+        // Positions ajustï¿½es
         posY_largeur = windowHeight * 0.3;
         posY_hauteur = windowHeight * 0.45;
         posY_mines = windowHeight * 0.60;
@@ -242,14 +238,14 @@ void AffichagePersonalisation::render(const Grille &grille,const Parametres & pa
     else SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
     SDL_RenderClear(renderer);
 
-    // Récupérer la taille de la fenêtre
+    // Rï¿½cupï¿½rer la taille de la fenï¿½tre
     int windowWidth, windowHeight;
     SDL_GetRendererOutputSize(renderer, &windowWidth, &windowHeight);
 
-    // Recalculer les boutons uniquement si la taille a changé
+    // Recalculer les boutons uniquement si la taille a changï¿½
     calculerBoutons(windowWidth, windowHeight);
 
-    // Mise à jour de la police selon la taille de la fenêtre
+    // Mise ï¿½ jour de la police selon la taille de la fenï¿½tre
     if (font) {
         TTF_CloseFont(font);
     }
@@ -261,7 +257,7 @@ void AffichagePersonalisation::render(const Grille &grille,const Parametres & pa
     SDL_Color noir = {0, 0, 0, 255};
     SDL_Color blanc = {255, 255, 255, 255};
 
-    // Utilisation des positions calculées précédemment
+    // Utilisation des positions calculï¿½es prï¿½cï¿½demment
     if (parametres.getTheme()==0)
     {
     renderText("Personnalisez votre grille !", posX_texte_titre, posY_texte_titre, noir);

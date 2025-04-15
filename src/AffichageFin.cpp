@@ -13,7 +13,28 @@ using namespace std;
 // Constructeur
 //
 AffichageFin::AffichageFin(SDL_Renderer* r)
-    : renderer(r),font(nullptr)
+    : renderer(r), font(nullptr), 
+      ancienneLargeurFenetre(-1), 
+      ancienneHauteurFenetre(-1), 
+      ancienneGrilleLargeur(-1), 
+      ancienneGrilleHauteur(-1), 
+      celluleLargeur(0), 
+      celluleHauteur(0), 
+      marge(0), 
+      dest_rejouer({0, 0, 0, 0}), 
+      dest_menu({0, 0, 0, 0}), 
+      iconSize(0), 
+      iconSize_y(0), 
+      haut_y(0), 
+      horloge_x(0), 
+      ancienneLargeurFenetrePos(0), 
+      ancienneHauteurFenetrePos(0), 
+      scoreTexte_x(0), 
+      horlogeTexte_x(0), 
+      resultatTexte_x(0), 
+      rejouer_x(0), 
+      menu_x(0), 
+      rejouer_menu_y(0)
 {
     // Charger la police
     font = TTF_OpenFont("data/arial.ttf", 24);
@@ -46,7 +67,7 @@ AffichageFin::~AffichageFin()
 }
 
 //
-// Charge les textures nécessaires
+// Charge les textures nï¿½cessaires
 //
 void AffichageFin::loadTextures()
 {
@@ -72,7 +93,7 @@ void AffichageFin::loadTextures()
         SDL_FreeSurface(surface);
     }
 
-    // Texture pour la case révélée (fond)
+    // Texture pour la case rï¿½vï¿½lï¿½e (fond)
     surface = IMG_Load("data/case_revelee_0_voisins.png");
     if (!surface)
     {
@@ -387,46 +408,40 @@ void AffichageFin::loadTextures()
 
 //
 
-void AffichageFin::renderText(const string &text, int x, int y, SDL_Color color)
-{
-    // Nettoyage préventif de l'ancienne texture
-    auto it = textures.find("affichage_texte");
-    if (it != textures.end())
-    {
-        SDL_DestroyTexture(it->second);
-        textures.erase(it);
+void AffichageFin::renderText(const string &text, int x, int y, SDL_Color color) {
+    if (!font) {
+        cerr << "Erreur lors du chargement de la police: "<< endl;
+        return;
     }
 
-    // Création de la surface
     SDL_Surface* surface = TTF_RenderText_Solid(font, text.c_str(), color);
-    if (!surface)
-    {
-        cerr << "Erreur création surface texte: " << TTF_GetError() << endl;
+    if (!surface) {
+        cerr << "Erreur creation surface texte: "<< TTF_GetError() << endl;
         return;
     }
 
-    // Création de la texture
+    int textWidth = surface->w;
+    int textHeight = surface->h;
+
     SDL_Texture* texture = SDL_CreateTextureFromSurface(renderer, surface);
-    SDL_FreeSurface(surface); // Libération IMMÉDIATE de la surface
+    SDL_FreeSurface(surface);
 
-    if (!texture)
-    {
-        cerr << "Erreur création texture texte: " << SDL_GetError() << endl;
+    if (!texture) {
+        cerr << "Erreur creation texture texte: " << SDL_GetError() << endl;
         return;
     }
 
-    // Mise à jour de la map
-    textures["affichage_texte"] = texture;
-
-    // Rendu
-    SDL_Rect dest = {x, y, surface->w, surface->h};
+    SDL_Rect dest = {x, y, textWidth, textHeight};
     SDL_RenderCopy(renderer, texture, nullptr, &dest);
+    SDL_DestroyTexture(texture); // Clean up texture
 }
+
+
 // Rendu de la grille
 //
 void AffichageFin::render(const Grille &grille, bool victoire,int temps,const Parametres & parametres)
 {
-    // Effacer l'écran avec une couleur de fond
+    // Effacer l'ï¿½cran avec une couleur de fond
     if (parametres.getTheme()==0) SDL_SetRenderDrawColor(renderer, 255, 255, 255, 255);
     else SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
     SDL_RenderClear(renderer);
@@ -509,7 +524,7 @@ void AffichageFin::render(const Grille &grille, bool victoire,int temps,const Pa
 
             if (!grille.estDevoilee(x, y))
             {
-                // Si la case n'est pas révélée, afficher la case couverte
+                // Si la case n'est pas rï¿½vï¿½lï¿½e, afficher la case couverte
                 if (grille.aDrapeau(x, y))
                 {
                     if (parametres.getTheme()==0) SDL_RenderCopy(renderer, textures["drapeau"], nullptr, &dest);
@@ -524,7 +539,7 @@ void AffichageFin::render(const Grille &grille, bool victoire,int temps,const Pa
             else
             {
 
-                // La case est révélée
+                // La case est rï¿½vï¿½lï¿½e
                 if (grille.contientMine(x, y))
                 {
                     // Afficher une mine
@@ -550,8 +565,8 @@ void AffichageFin::render(const Grille &grille, bool victoire,int temps,const Pa
                 }
                 else
                 {
-                    // Afficher la case révélée (vous pouvez superposer le nombre de mines adjacentes ici)                  SDL_RenderCopy(renderer, textures["case_revelee"], nullptr, &dest);
-                    // Pour simplifier, on affiche uniquement le fond révélé
+                    // Afficher la case rï¿½vï¿½lï¿½e (vous pouvez superposer le nombre de mines adjacentes ici)                  SDL_RenderCopy(renderer, textures["case_revelee"], nullptr, &dest);
+                    // Pour simplifier, on affiche uniquement le fond rï¿½vï¿½lï¿½
 
                     if (parametres.getModeJeu()==5 && !grille.estDansCellulesGenereeDebut(x, y))
                     {
@@ -671,7 +686,7 @@ void AffichageFin::render(const Grille &grille, bool victoire,int temps,const Pa
 
 
 
-    // Présenter le rendu à l'écran
+    // Prï¿½senter le rendu ï¿½ l'ï¿½cran
     SDL_RenderPresent(renderer);
 
 }
@@ -680,7 +695,7 @@ void AffichageFin::render(const Grille &grille, bool victoire,int temps,const Pa
 
 
 //
-// Libère les textures chargées
+// Libï¿½re les textures chargï¿½es
 //
 void AffichageFin::freeTextures()
 {
@@ -739,7 +754,7 @@ void AffichageFin::mettreAJourPos(const Grille& grille)
     {
         ancienneLargeurFenetrePos = windowWidth;
         ancienneHauteurFenetrePos = windowHeight;
-        // Mise à jour de la police selon la taille de la fenêtre
+        // Mise ï¿½ jour de la police selon la taille de la fenï¿½tre
         if (font)
         {
             TTF_CloseFont(font);  // Fermer l'ancienne police

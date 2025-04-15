@@ -25,8 +25,7 @@ ParametresMenu::ParametresMenu(SDL_Window* window, SDL_Renderer* renderer,Parame
 // Destructeur
 ParametresMenu::~ParametresMenu()
 {
-    if (renderer) SDL_DestroyRenderer(renderer);
-    if (window) SDL_DestroyWindow(window);
+
 
 }
 
