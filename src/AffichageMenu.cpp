@@ -5,26 +5,23 @@
 
 using namespace std;
 
-AffichageMenu::AffichageMenu(SDL_Renderer* r)
-    :renderer(r)
+// Constructeur 
+AffichageMenu::AffichageMenu(SDL_Renderer *r)
+    : renderer(r)
 {
-
-
     loadTextures();
 }
 
-
-
+// Destructeur 
 AffichageMenu::~AffichageMenu()
 {
     freeTextures();
-
-
 }
 
+// Chargement des textures
 void AffichageMenu::loadTextures()
 {
-    SDL_Surface* surface = IMG_Load("data/mode_classique.png");
+    SDL_Surface *surface = IMG_Load("data/mode_classique.png");
     if (!surface)
     {
         cerr << "Erreur IMG_Load mode_classique.png: " << IMG_GetError() << endl;
@@ -178,23 +175,25 @@ void AffichageMenu::loadTextures()
     }
 }
 
-
-void AffichageMenu::render(const vector<SDL_Rect>& boutons,const Parametres & parametres)
-{   if (parametres.getTheme()==0) SDL_SetRenderDrawColor(renderer, 255, 255, 255, 255);
-    else SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
+void AffichageMenu::render(const vector<SDL_Rect> &boutons, const Parametres &parametres)
+{
+    if (parametres.getTheme() == 0)
+        SDL_SetRenderDrawColor(renderer, 255, 255, 255, 255);
+    else
+        SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
     SDL_RenderClear(renderer);
 
     for (unsigned int i = 0; i < boutons.size() && i < ordreTextures.size(); ++i)
     {
         SDL_RenderCopy(renderer, textures[ordreTextures[i]], nullptr, &boutons[i]);
     }
-    if (parametres.getTheme()==0) SDL_RenderCopy(renderer, textures["parametres"], nullptr, &boutonParametres);
-    if (parametres.getTheme()==1) SDL_RenderCopy(renderer, textures["parametres_nuit"], nullptr, &boutonParametres);
+    if (parametres.getTheme() == 0)
+        SDL_RenderCopy(renderer, textures["parametres"], nullptr, &boutonParametres);
+    if (parametres.getTheme() == 1)
+        SDL_RenderCopy(renderer, textures["parametres_nuit"], nullptr, &boutonParametres);
 
     SDL_RenderPresent(renderer);
 }
-
-
 
 vector<SDL_Rect> AffichageMenu::calculerBoutons()
 {
@@ -205,7 +204,7 @@ vector<SDL_Rect> AffichageMenu::calculerBoutons()
     int boutonHauteur = windowHeight / 10;
     int y = windowHeight / 5;
     const int spacing = boutonHauteur + windowHeight / 18;
-    int parametres_x=windowWidth * 0.9;
+    int parametres_x = windowWidth * 0.9;
     int parametres_y = windowHeight * 0.07;
     int tailleBouton_x = windowWidth / 18;
     int tailleBouton_y = windowHeight / 18;
@@ -218,19 +217,18 @@ vector<SDL_Rect> AffichageMenu::calculerBoutons()
             (windowWidth - boutonLargeur) / 2,
             y,
             boutonLargeur,
-            boutonHauteur
-        };
+            boutonHauteur};
         boutons.push_back(rect);
         y += spacing;
     }
-    boutonParametres={parametres_x,parametres_y,tailleBouton_x,tailleBouton_y};
+    boutonParametres = {parametres_x, parametres_y, tailleBouton_x, tailleBouton_y};
 
     return boutons;
 }
 
 void AffichageMenu::freeTextures()
 {
-    for (auto& pair : textures)
+    for (auto &pair : textures)
     {
         if (pair.second)
         {
@@ -240,11 +238,15 @@ void AffichageMenu::freeTextures()
     textures.clear();
 }
 
-void AffichageMenu::reset() {
-    // Version améliorée avec vérification des refs
-    if (!textures.empty()) {
-        for (auto& [key, texture] : textures) {
-            if (texture && renderer) { // Vérification cruciale
+void AffichageMenu::reset()
+{
+    // Version amï¿½liorï¿½e avec vï¿½rification des refs
+    if (!textures.empty())
+    {
+        for (auto &[key, texture] : textures)
+        {
+            if (texture && renderer)
+            { // Vï¿½rification cruciale
                 SDL_DestroyTexture(texture);
             }
         }
@@ -252,10 +254,7 @@ void AffichageMenu::reset() {
     }
     ordreTextures.clear();
 
-   //loadTextures();
+    // loadTextures();
 }
 
-const SDL_Rect& AffichageMenu:: getBoutonParametres() const { return boutonParametres; }
-
-
-
+const SDL_Rect &AffichageMenu::getBoutonParametres() const { return boutonParametres; }

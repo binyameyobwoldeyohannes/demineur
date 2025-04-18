@@ -76,10 +76,6 @@ void Jeu::verifierVictoire()
 
 }
 
-
-
-
-
 void Jeu::lancerJeuAffichage()
 {
     Menu menu(window,renderer,parametres);
@@ -151,9 +147,6 @@ void Jeu::lancerParametres()
     if (parametresMenu.getChoixRevenir()) lancerJeuAffichage();
 
 }
-
-
-
 
 void Jeu::jouerAvecAffichage(int largeur, int hauteur, int mines)
 {
@@ -370,8 +363,6 @@ void Jeu::jouerAvecAffichage(int largeur, int hauteur, int mines)
 
 }
 
-
-
 void Jeu::finirJeu(bool gagner, int temps)
 {
     AffichageFin affichageFin(renderer);
@@ -450,7 +441,6 @@ void Jeu::finirJeu(bool gagner, int temps)
     if (choix==2) lancerJeuAffichage();
 }
 
-
 void Jeu::reJouer()
 {
     if (parametres.getModeJeu()==1 || parametres.getModeJeu()==3 || parametres.getModeJeu()==4 || parametres.getModeJeu()==5)
@@ -479,13 +469,6 @@ void Jeu::reJouer()
     }
 }
 
-
-
-
-
-
-
-
 void Jeu::basculerPleinecran()
 {
     Uint32 flags = SDL_GetWindowFlags(window);
@@ -505,9 +488,6 @@ void Jeu::basculerPleinecran()
 
 void Jeu::redimensionnerJeu()
 {
-
-
-
     int taille_ecran_largeur = grille.getLargeur() * 32;
     int taille_ecran_hauteur = grille.getHauteur() * 40;
     int taille_ecran_largeur_minimale = 224;
@@ -529,8 +509,3 @@ void Jeu::redimensionnerJeu()
         SDL_SetWindowSize(window, taille_ecran_largeur, taille_ecran_hauteur);
     }
 }
-
-
-
-
-

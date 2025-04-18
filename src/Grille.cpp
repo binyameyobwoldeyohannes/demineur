@@ -8,7 +8,7 @@ using namespace std;
 
 // Constructeur
 Grille::Grille(int largeur, int hauteur, int nbMines)
-    : largeur(largeur), hauteur(hauteur), nbMines(nbMines),nbCasesRevelee(0),nbMinesRevelee(0),nbDrapeauRestant(nbMines),minesGenerees(false),xMineTouchee(-1),yMineTouchee(-1), cellules(hauteur, vector<Cellule>(largeur))
+    : largeur(largeur), hauteur(hauteur), nbMines(nbMines), nbCasesRevelee(0), nbMinesRevelee(0), nbDrapeauRestant(nbMines), minesGenerees(false), xMineTouchee(-1), yMineTouchee(-1), cellules(hauteur, vector<Cellule>(largeur))
 {
     srand(time(0)); // Initialisation du g�n�rateur de nombres al�atoires
 }
@@ -16,11 +16,10 @@ Grille::Grille(int largeur, int hauteur, int nbMines)
 // Destructeur
 Grille::~Grille() {}
 
-
 // G�n�re les mines en �vitant la premi�re case cliqu�e
 void Grille::genererMines(int xExclu, int yExclu)
 {
-    minesGenerees=true;
+    minesGenerees = true;
     int minesPlacees = 0;
     while (minesPlacees < nbMines)
     {
@@ -30,7 +29,7 @@ void Grille::genererMines(int xExclu, int yExclu)
         // V�rifie que la case choisie n'est pas d�j� une mine et n'est pas la case exclue
         if ((x != xExclu || y != yExclu) && !cellules[y][x].contientMine())
         {
-            cellules[y][x] = Cellule(true,cellules[y][x].aDrapeau());
+            cellules[y][x] = Cellule(true, cellules[y][x].aDrapeau());
             minesPlacees++;
         }
     }
@@ -38,8 +37,6 @@ void Grille::genererMines(int xExclu, int yExclu)
     calculerDrapeauxMalPlaces();
     calculerDrapeauxMalPlacesInverse();
 }
-
-
 
 void Grille::genererGrilleInverse()
 {
@@ -61,7 +58,6 @@ void Grille::genererGrilleInverse()
 
     // Assurez que chaque mine possède au moins une cellule adjacente révélée
 
-
     for (int y_mine = 0; y_mine < hauteur; ++y_mine)
     {
         for (int x_mine = 0; x_mine < largeur; ++x_mine)
@@ -69,7 +65,7 @@ void Grille::genererGrilleInverse()
             if (contientMine(x_mine, y_mine))
             {
                 bool hasRevealed = false;
-                
+
                 for (int dx = -1; dx <= 1; ++dx)
                 {
                     for (int dy = -1; dy <= 1; ++dy)
@@ -92,7 +88,7 @@ void Grille::genererGrilleInverse()
                 }
                 if (!hasRevealed)
                 {
-                    
+
                     vector<pair<int, int>> candidates;
                     for (int dx = -1; dx <= 1; ++dx)
                     {
@@ -123,10 +119,8 @@ void Grille::genererGrilleInverse()
         }
     }
 
-    
     nbDrapeauRestantInverse = (largeur * hauteur - nbMines) - nbCasesRevelee;
 
-    
     for (int y = 0; y < hauteur; ++y)
     {
         for (int x = 0; x < largeur; ++x)
@@ -180,8 +174,6 @@ void Grille::deplacerMines()
     calculerDrapeauxMalPlacesInverse();
 }
 
-
-
 void Grille::calculerMinesAdjacentes()
 {
     for (int y = 0; y < hauteur; y++)
@@ -209,23 +201,25 @@ void Grille::calculerMinesAdjacentes()
     }
 }
 
-
-
-
 bool Grille::revelerCase(int x, int y)
 {
     if (x < 0 || x >= largeur || y < 0 || y >= hauteur)
         return false;
 
-    if (cellules[y][x].estDevoilee()) {
+    if (cellules[y][x].estDevoilee())
+    {
         // Utiliser la fonction existante pour calculer les drapeaux adjacents
         calculerDrapeauxAdjacents(x, y);
         const int drapeauxAdjacents = cellules[y][x].getAdjacentDrapeaux();
 
-        if (drapeauxAdjacents == cellules[y][x].getAdjacentMines()) {
-            for (int dx = -1; dx <= 1; dx++) {
-                for (int dy = -1; dy <= 1; dy++) {
-                    if (dx == 0 && dy == 0) continue;
+        if (drapeauxAdjacents == cellules[y][x].getAdjacentMines())
+        {
+            for (int dx = -1; dx <= 1; dx++)
+            {
+                for (int dy = -1; dy <= 1; dy++)
+                {
+                    if (dx == 0 && dy == 0)
+                        continue;
 
                     const int nx = x + dx;
                     const int ny = y + dy;
@@ -235,7 +229,8 @@ bool Grille::revelerCase(int x, int y)
                         !aDrapeau(nx, ny) &&
                         !estDevoilee(nx, ny))
                     {
-                        if (revelerCase(nx, ny)) {
+                        if (revelerCase(nx, ny))
+                        {
                             return true; // Propagation imm�diate si mine trouv�e
                         }
                     }
@@ -247,17 +242,20 @@ bool Grille::revelerCase(int x, int y)
 
     cellules[y][x].reveler();
 
-    if (cellules[y][x].contientMine()) {
+    if (cellules[y][x].contientMine())
+    {
         nbMinesRevelee++;
         xMineTouchee = x;
         yMineTouchee = y;
         return true;
     }
 
-    if (!cellules[y][x].contientMine()) {
+    if (!cellules[y][x].contientMine())
+    {
         nbCasesRevelee++;
         nbDrapeauRestantInverse--;
-        if (cellules[y][x].getAdjacentMines() == 0) {
+        if (cellules[y][x].getAdjacentMines() == 0)
+        {
             // Effet de cascade si la case n'a pas de mines adjacentes
             revelerEnCascade(x, y);
         }
@@ -266,27 +264,28 @@ bool Grille::revelerCase(int x, int y)
     return false;
 }
 
-void Grille::calculerDrapeauxAdjacents(int x, int y){
+void Grille::calculerDrapeauxAdjacents(int x, int y)
+{
     int compteur = 0;
-    for (int dx = -1; dx <= 1; dx++) {
-        for (int dy = -1; dy <= 1; dy++) {
-            if (dx == 0 && dy == 0) continue;
+    for (int dx = -1; dx <= 1; dx++)
+    {
+        for (int dy = -1; dy <= 1; dy++)
+        {
+            if (dx == 0 && dy == 0)
+                continue;
             int nx = x + dx;
             int ny = y + dy;
             if (nx >= 0 && nx < largeur &&
                 ny >= 0 && ny < hauteur &&
-                (aDrapeau(nx, ny) || (estDevoilee(nx,ny) && contientMine(nx,ny)))) {
+                (aDrapeau(nx, ny) || (estDevoilee(nx, ny) && contientMine(nx, ny))))
+            {
                 compteur++;
             }
         }
     }
 
     cellules[y][x].setAdjacentDrapeaux(compteur);
-
 }
-
-
-
 
 // R�v�lation en cascade des cases vides adjacentes
 void Grille::revelerEnCascade(int x, int y)
@@ -299,34 +298,39 @@ void Grille::revelerEnCascade(int x, int y)
             int ny = y + dy;
 
             if (nx >= 0 && nx < largeur && ny >= 0 && ny < hauteur && !cellules[ny][nx].estDevoilee())
+            {
+                if (aDrapeau(nx, ny))
                 {
-                    if (aDrapeau(nx,ny))
-                    {
-                       basculerDrapeau(nx,ny);
-                    }
+                    basculerDrapeau(nx, ny);
+                }
 
-                    revelerCase(nx, ny);}
+                revelerCase(nx, ny);
+            }
         }
     }
 }
 
-
-void Grille::revelerMine(int x, int y) {
+void Grille::revelerMine(int x, int y)
+{
 
     // Parcourt toutes les cellules de la grille
-    for (int i = 0; i < hauteur; i++) {
-        for (int j = 0; j < largeur; j++) {
+    for (int i = 0; i < hauteur; i++)
+    {
+        for (int j = 0; j < largeur; j++)
+        {
             // On exclut la cellule (x, y) d�j� g�r�e par revelerCase
             if (j == x && i == y)
                 continue;
             // Si la cellule contient une mine et n'est pas encore r�v�l�e
-            if (cellules[i][j].contientMine() && !cellules[i][j].estDevoilee()) {
+            if (cellules[i][j].contientMine() && !cellules[i][j].estDevoilee())
+            {
                 // Si la cellule est marqu�e d'un drapeau, on le retire
-                if (!cellules[i][j].aDrapeau()) {
+                if (!cellules[i][j].aDrapeau())
+                {
 
-                // Force la r�v�lation de la mine
-                cellules[i][j].reveler();}
-
+                    // Force la r�v�lation de la mine
+                    cellules[i][j].reveler();
+                }
             }
         }
     }
@@ -334,33 +338,31 @@ void Grille::revelerMine(int x, int y) {
     calculerDrapeauxMalPlacesInverse();
 }
 
-
 void Grille::basculerDrapeau(int x, int y)
 {
     if (x >= 0 && x < largeur && y >= 0 && y < hauteur)
 
-        {
+    {
         cellules[y][x].basculerDrapeau();
-        if (!cellules[y][x].estDevoilee()){
-        if (aDrapeau(x,y))
+        if (!cellules[y][x].estDevoilee())
+        {
+            if (aDrapeau(x, y))
             {
                 nbDrapeauRestant--;
                 nbDrapeauRestantInverse--;
             }
-        else
-        {
-            nbDrapeauRestant++;
-            nbDrapeauRestantInverse++;
-        }
+            else
+            {
+                nbDrapeauRestant++;
+                nbDrapeauRestantInverse++;
             }
-        if (minesGenerees) {
+        }
+        if (minesGenerees)
+        {
             calculerDrapeauxMalPlaces();
             calculerDrapeauxMalPlacesInverse();
         }
-
     }
-
-
 }
 
 void Grille::EnleverTousDrapeaux()
@@ -368,10 +370,11 @@ void Grille::EnleverTousDrapeaux()
     for (int y = 0; y < hauteur; y++)
     {
         for (int x = 0; x < largeur; x++)
-        {   if (aDrapeau(x,y))
-                {
-                    basculerDrapeau(x,y);
-                }
+        {
+            if (aDrapeau(x, y))
+            {
+                basculerDrapeau(x, y);
+            }
         }
     }
 }
@@ -390,7 +393,6 @@ bool Grille::estComplete() const
     return true;
 }
 
-
 bool Grille::estCompleteInverse() const
 {
     for (int y = 0; y < hauteur; y++)
@@ -404,7 +406,6 @@ bool Grille::estCompleteInverse() const
     return true;
 }
 
-
 // Retourne la largeur de la grille
 int Grille::getLargeur() const { return largeur; }
 
@@ -413,7 +414,6 @@ int Grille::getHauteur() const { return hauteur; }
 
 // Retourne le nombre total de mines
 int Grille::getNombreMines() const { return nbMines; }
-
 
 bool Grille::contientMine(int x, int y) const
 {
@@ -447,98 +447,98 @@ int Grille::getNbDrapeauRestant() const { return nbDrapeauRestant; }
 int Grille::getNbDrapeauRestantInverse() const { return nbDrapeauRestantInverse; }
 int Grille::getXMineTouchee() const { return xMineTouchee; }
 int Grille::getYMineTouchee() const { return yMineTouchee; }
-void Grille::incrementationGrille(int increment_largeur,int increment_hauteur,int increment_mines)
+void Grille::incrementationGrille(int increment_largeur, int increment_hauteur, int increment_mines)
 {
-    int increment_l=increment_largeur+largeur;
-    int increment_h=increment_hauteur+hauteur;
-    int increment_m=increment_mines+nbMines;
+    int increment_l = increment_largeur + largeur;
+    int increment_h = increment_hauteur + hauteur;
+    int increment_m = increment_mines + nbMines;
 
+    if (increment_l >= 1 && increment_l <= 35)
+    {
+        largeur = increment_l;
+    }
+    if (increment_l < 1)
+    {
+        largeur = 1;
+    }
+    if (increment_l > 35)
+    {
+        largeur = 35;
+    }
+    if (increment_h >= 1 && increment_h <= 25)
+    {
+        hauteur = increment_h;
+    }
+    if (increment_h < 1)
+    {
+        hauteur = 1;
+    }
+    if (increment_h > 25)
+    {
+        hauteur = 25;
+    }
 
-    if (increment_l>=1 &&increment_l<=35)
-    {
-        largeur=increment_l;
-    }
-    if (increment_l<1)
-    {
-        largeur=1;
-    }
-    if (increment_l>35)
-    {
-        largeur=35;
-    }
-    if (increment_h>=1 &&increment_h<=25)
-    {
-        hauteur=increment_h;
-    }
-    if (increment_h<1)
-    {
-        hauteur=1;
-    }
-    if (increment_h>25)
-    {
-        hauteur=25;
-    }
+    int mines_max = getHauteur() * getLargeur() - 1;
 
-        int mines_max=getHauteur()*getLargeur()-1;
-
-    if (increment_m>=0 && increment_m<=mines_max)
+    if (increment_m >= 0 && increment_m <= mines_max)
     {
-        nbMines=increment_m;
+        nbMines = increment_m;
     }
-    if (increment_m<0)
+    if (increment_m < 0)
     {
-        nbMines=0;
+        nbMines = 0;
     }
-    if (increment_m>mines_max)
+    if (increment_m > mines_max)
     {
-        nbMines=mines_max;
+        nbMines = mines_max;
     }
 }
 
-
-void Grille::calculerDrapeauxMalPlaces() {
+void Grille::calculerDrapeauxMalPlaces()
+{
     drapeauxMalPlaces.clear();
-    for (int y = 0; y < hauteur; ++y) {
-        for (int x = 0; x < largeur; ++x) {
-            if (aDrapeau(x, y) && !contientMine(x, y)) {
+    for (int y = 0; y < hauteur; ++y)
+    {
+        for (int x = 0; x < largeur; ++x)
+        {
+            if (aDrapeau(x, y) && !contientMine(x, y))
+            {
                 drapeauxMalPlaces.emplace_back(x, y);
             }
         }
     }
 }
 
-void Grille::calculerDrapeauxMalPlacesInverse() {
+void Grille::calculerDrapeauxMalPlacesInverse()
+{
     drapeauxMalPlacesInverse.clear();
-    for (int y = 0; y < hauteur; ++y) {
-        for (int x = 0; x < largeur; ++x) {
-            if (aDrapeau(x, y) && contientMine(x, y)) {
+    for (int y = 0; y < hauteur; ++y)
+    {
+        for (int x = 0; x < largeur; ++x)
+        {
+            if (aDrapeau(x, y) && contientMine(x, y))
+            {
                 drapeauxMalPlacesInverse.emplace_back(x, y);
             }
         }
     }
 }
 
-
-bool Grille::estDansCellulesGenereeDebut(int x, int y) const {
+bool Grille::estDansCellulesGenereeDebut(int x, int y) const
+{
     std::pair<int, int> cible(x, y);
     return std::find(cellulesGenereeDebut.begin(), cellulesGenereeDebut.end(), cible) != cellulesGenereeDebut.end();
 }
 
-
-
-const vector<pair<int, int>>& Grille::getDrapeauxMalPlaces() const {
+const vector<pair<int, int>> &Grille::getDrapeauxMalPlaces() const
+{
     return drapeauxMalPlaces;
 }
 
-const vector<pair<int, int>>& Grille::getDrapeauxMalPlacesInverse() const {
+const vector<pair<int, int>> &Grille::getDrapeauxMalPlacesInverse() const
+{
     return drapeauxMalPlacesInverse;
 }
-
-
-
-
-
-
 
 // Test de r�gression
 void Grille::testRegression()
@@ -567,15 +567,14 @@ void Grille::testRegression()
     assert(grille2.contientMine(0, 1));
     assert(grille2.contientMine(1, 1));
     assert(grille2.contientMine(1, 0));
-    assert(grille2.getAdjacentMines(0,0) == 3);
+    assert(grille2.getAdjacentMines(0, 0) == 3);
     assert(!grille3.revelerCase(1, 1));
 
     grille4.basculerDrapeau(1, 1);
-    assert(grille4.aDrapeau(1,1) == true);
+    assert(grille4.aDrapeau(1, 1) == true);
 
     grille4.basculerDrapeau(1, 1);
-    assert(grille4.aDrapeau(1,1) == false);
-
+    assert(grille4.aDrapeau(1, 1) == false);
 
     // V�rification de la victoire
     assert(!grille1.estComplete());
@@ -595,7 +594,7 @@ void Grille::testRegression()
     int minesMax = grille5.getLargeur() * grille5.getHauteur() - 1;
     assert(grille5.getNombreMines() == minesMax);
 
-     // Test du mode inverse : v�rifie qu'une quantit� suffisante de cases est r�v�l�e
+    // Test du mode inverse : v�rifie qu'une quantit� suffisante de cases est r�v�l�e
     Grille grilleInverse(10, 10, 10); // 100 cases, 10 mines, donc 90 sans mines
     grilleInverse.genererGrilleInverse();
     int casesRevelees = grilleInverse.getNbCasesRevelee();
@@ -603,9 +602,12 @@ void Grille::testRegression()
     assert(casesRevelees >= objectif);
 
     // V�rifie qu'aucune case r�v�l�e ne contient de mine
-    for (int y = 0; y < grilleInverse.getHauteur(); ++y) {
-        for (int x = 0; x < grilleInverse.getLargeur(); ++x) {
-            if (grilleInverse.estDevoilee(x, y)) {
+    for (int y = 0; y < grilleInverse.getHauteur(); ++y)
+    {
+        for (int x = 0; x < grilleInverse.getLargeur(); ++x)
+        {
+            if (grilleInverse.estDevoilee(x, y))
+            {
                 assert(!grilleInverse.contientMine(x, y));
             }
         }
@@ -616,9 +618,12 @@ void Grille::testRegression()
     grilleDeplacement.genererMines(0, 0);
     grilleDeplacement.revelerCase(0, 0); // R�v�ler une case s�re
     grilleDeplacement.deplacerMines();
-    for (int y = 0; y < grilleDeplacement.getHauteur(); ++y) {
-        for (int x = 0; x < grilleDeplacement.getLargeur(); ++x) {
-            if (grilleDeplacement.estDevoilee(x, y)) {
+    for (int y = 0; y < grilleDeplacement.getHauteur(); ++y)
+    {
+        for (int x = 0; x < grilleDeplacement.getLargeur(); ++x)
+        {
+            if (grilleDeplacement.estDevoilee(x, y))
+            {
                 assert(!grilleDeplacement.contientMine(x, y));
             }
         }
@@ -626,15 +631,17 @@ void Grille::testRegression()
 
     // V�rifie que le nombre total de mines est bien conserv� apr�s d�placement
     int compteurMines = 0;
-    for (int y = 0; y < grilleDeplacement.getHauteur(); ++y) {
-        for (int x = 0; x < grilleDeplacement.getLargeur(); ++x) {
-            if (grilleDeplacement.contientMine(x, y)) {
+    for (int y = 0; y < grilleDeplacement.getHauteur(); ++y)
+    {
+        for (int x = 0; x < grilleDeplacement.getLargeur(); ++x)
+        {
+            if (grilleDeplacement.contientMine(x, y))
+            {
                 compteurMines++;
             }
         }
     }
     assert(compteurMines == grilleDeplacement.getNombreMines());
-
 
     cout << "Test de regression Grille : OK" << endl;
 }

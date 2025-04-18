@@ -8,32 +8,28 @@
 #include <SDL2/SDL_ttf.h>
 using namespace std;
 
-AffichagePersonalisation::AffichagePersonalisation(SDL_Renderer* r)
-    :renderer(r),font(nullptr),ancienneLargeurFenetre(-1),ancienneHauteurFenetre(-1),posX_texte(0),posY_largeur(0),posY_hauteur(0),posY_mines(0),moinsX(0),taille_bouton(0),espacement(0),posX_texte_titre(0),posY_texte_titre(0)
+// Constructeur
+AffichagePersonalisation::AffichagePersonalisation(SDL_Renderer *r)
+    : renderer(r), font(nullptr), ancienneLargeurFenetre(-1), ancienneHauteurFenetre(-1), posX_texte(0), posY_largeur(0), posY_hauteur(0), posY_mines(0), moinsX(0), taille_bouton(0), espacement(0), posX_texte_titre(0), posY_texte_titre(0)
 {
-
-
     loadTextures();
 }
 
+// Destructeur 
 AffichagePersonalisation::~AffichagePersonalisation()
 {
     freeTextures();
-    if (font) {
+    if (font)
+    {
         TTF_CloseFont(font);
         font = nullptr;
     }
-
-
 }
-
-
 
 void AffichagePersonalisation::loadTextures()
 {
 
-
-    SDL_Surface* surface = IMG_Load("data/plus_1.png");
+    SDL_Surface *surface = IMG_Load("data/plus_1.png");
     if (!surface)
     {
         cerr << "Erreur IMG_Load plus_1.png: " << IMG_GetError() << endl;
@@ -138,29 +134,31 @@ void AffichagePersonalisation::loadTextures()
         textures["fleche_arriere_nuit"] = SDL_CreateTextureFromSurface(renderer, surface);
         SDL_FreeSurface(surface);
     }
-
-
 }
 
-void AffichagePersonalisation::renderText(const string &text, int x, int y, SDL_Color color) {
-    if (!font) {
-        cerr << "Erreur lors du chargement de la police: "<< endl;
+void AffichagePersonalisation::renderText(const string &text, int x, int y, SDL_Color color)
+{
+    if (!font)
+    {
+        cerr << "Erreur lors du chargement de la police: " << endl;
         return;
     }
 
-    SDL_Surface* surface = TTF_RenderText_Solid(font, text.c_str(), color);
-    if (!surface) {
-        cerr << "Erreur creation surface texte: "<< TTF_GetError() << endl;
+    SDL_Surface *surface = TTF_RenderText_Solid(font, text.c_str(), color);
+    if (!surface)
+    {
+        cerr << "Erreur creation surface texte: " << TTF_GetError() << endl;
         return;
     }
 
     int textWidth = surface->w;
     int textHeight = surface->h;
 
-    SDL_Texture* texture = SDL_CreateTextureFromSurface(renderer, surface);
+    SDL_Texture *texture = SDL_CreateTextureFromSurface(renderer, surface);
     SDL_FreeSurface(surface);
 
-    if (!texture) {
+    if (!texture)
+    {
         cerr << "Erreur creation texture texte: " << SDL_GetError() << endl;
         return;
     }
@@ -170,11 +168,11 @@ void AffichagePersonalisation::renderText(const string &text, int x, int y, SDL_
     SDL_DestroyTexture(texture); // Clean up texture
 }
 
-
 void AffichagePersonalisation::calculerBoutons(int windowWidth, int windowHeight)
 {
     // Recalculer uniquement si la taille a chang�
-    if (windowWidth != ancienneLargeurFenetre || windowHeight != ancienneHauteurFenetre) {
+    if (windowWidth != ancienneLargeurFenetre || windowHeight != ancienneHauteurFenetre)
+    {
         ancienneLargeurFenetre = windowWidth;
         ancienneHauteurFenetre = windowHeight;
 
@@ -197,45 +195,45 @@ void AffichagePersonalisation::calculerBoutons(int windowWidth, int windowHeight
         posX_texte = moinsX + 2 * (taille_bouton + espacement);
 
         // Calcul des positions du bouton fleche arriere
-        int arriere_x=windowWidth * 0.05;
+        int arriere_x = windowWidth * 0.05;
         int arriere_y = windowHeight * 0.07;
         int tailleBouton_x = windowWidth / 18;
         int tailleBouton_y = windowHeight / 18;
 
         // Calcul des boutons
         // Largeur
-    moins10_L = {moinsX, posY_largeur - windowHeight / 50, taille_bouton, taille_bouton};
-    moins1_L = {moinsX + taille_bouton + espacement, posY_largeur - windowHeight / 50, taille_bouton, taille_bouton};
-    plus1_L = {plusX, posY_largeur - windowHeight / 50, taille_bouton, taille_bouton};
-    plus10_L = {plusX + taille_bouton + espacement, posY_largeur - windowHeight / 50, taille_bouton, taille_bouton};
+        moins10_L = {moinsX, posY_largeur - windowHeight / 50, taille_bouton, taille_bouton};
+        moins1_L = {moinsX + taille_bouton + espacement, posY_largeur - windowHeight / 50, taille_bouton, taille_bouton};
+        plus1_L = {plusX, posY_largeur - windowHeight / 50, taille_bouton, taille_bouton};
+        plus10_L = {plusX + taille_bouton + espacement, posY_largeur - windowHeight / 50, taille_bouton, taille_bouton};
 
-    // Hauteur
-    moins10_H = {moinsX, posY_hauteur - windowHeight / 50, taille_bouton, taille_bouton};
-    moins1_H = {moinsX + taille_bouton + espacement, posY_hauteur - windowHeight / 50, taille_bouton, taille_bouton};
-    plus1_H = {plusX, posY_hauteur - windowHeight / 50, taille_bouton, taille_bouton};
-    plus10_H = {plusX + taille_bouton + espacement, posY_hauteur - windowHeight / 50, taille_bouton, taille_bouton};
+        // Hauteur
+        moins10_H = {moinsX, posY_hauteur - windowHeight / 50, taille_bouton, taille_bouton};
+        moins1_H = {moinsX + taille_bouton + espacement, posY_hauteur - windowHeight / 50, taille_bouton, taille_bouton};
+        plus1_H = {plusX, posY_hauteur - windowHeight / 50, taille_bouton, taille_bouton};
+        plus10_H = {plusX + taille_bouton + espacement, posY_hauteur - windowHeight / 50, taille_bouton, taille_bouton};
 
-    // Mines
-    moins100_M = {moinsX - taille_bouton - espacement, posY_mines - windowHeight / 50, taille_bouton, taille_bouton};
-    moins10_M = {moinsX, posY_mines - windowHeight / 50, taille_bouton, taille_bouton};
-    moins1_M = {moinsX + taille_bouton + espacement, posY_mines - windowHeight / 50, taille_bouton, taille_bouton};
-    plus1_M = {plusX, posY_mines - windowHeight / 50, taille_bouton, taille_bouton};
-    plus10_M = {plusX + taille_bouton + espacement, posY_mines - windowHeight / 50, taille_bouton, taille_bouton};
-    plus100_M = {plusX + 2 * (taille_bouton + espacement), posY_mines - windowHeight / 50, taille_bouton, taille_bouton};
+        // Mines
+        moins100_M = {moinsX - taille_bouton - espacement, posY_mines - windowHeight / 50, taille_bouton, taille_bouton};
+        moins10_M = {moinsX, posY_mines - windowHeight / 50, taille_bouton, taille_bouton};
+        moins1_M = {moinsX + taille_bouton + espacement, posY_mines - windowHeight / 50, taille_bouton, taille_bouton};
+        plus1_M = {plusX, posY_mines - windowHeight / 50, taille_bouton, taille_bouton};
+        plus10_M = {plusX + taille_bouton + espacement, posY_mines - windowHeight / 50, taille_bouton, taille_bouton};
+        plus100_M = {plusX + 2 * (taille_bouton + espacement), posY_mines - windowHeight / 50, taille_bouton, taille_bouton};
 
-    // Charger et Jouer
-    charger = {moinsX, posY_charger_jouer, taille_charger_jouer, taille_charger_jouer};
-    jouer = {plusX, posY_charger_jouer, taille_charger_jouer, taille_charger_jouer};
-    boutonRevenirArriere={arriere_x,arriere_y,tailleBouton_x,tailleBouton_y};
+        // Charger et Jouer
+        charger = {moinsX, posY_charger_jouer, taille_charger_jouer, taille_charger_jouer};
+        jouer = {plusX, posY_charger_jouer, taille_charger_jouer, taille_charger_jouer};
+        boutonRevenirArriere = {arriere_x, arriere_y, tailleBouton_x, tailleBouton_y};
     }
 }
 
-
-
-void AffichagePersonalisation::render(const Grille &grille,const Parametres & parametres)
+void AffichagePersonalisation::render(const Grille &grille, const Parametres &parametres)
 {
-    if (parametres.getTheme()==0) SDL_SetRenderDrawColor(renderer, 255, 255, 255, 255);
-    else SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
+    if (parametres.getTheme() == 0)
+        SDL_SetRenderDrawColor(renderer, 255, 255, 255, 255);
+    else
+        SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
     SDL_RenderClear(renderer);
 
     // R�cup�rer la taille de la fen�tre
@@ -246,11 +244,13 @@ void AffichagePersonalisation::render(const Grille &grille,const Parametres & pa
     calculerBoutons(windowWidth, windowHeight);
 
     // Mise � jour de la police selon la taille de la fen�tre
-    if (font) {
+    if (font)
+    {
         TTF_CloseFont(font);
     }
     font = TTF_OpenFont("data/arial.ttf", windowWidth / 20);
-    if (!font) {
+    if (!font)
+    {
         std::cout << "Erreur chargement police : " << TTF_GetError() << std::endl;
     }
 
@@ -258,19 +258,19 @@ void AffichagePersonalisation::render(const Grille &grille,const Parametres & pa
     SDL_Color blanc = {255, 255, 255, 255};
 
     // Utilisation des positions calcul�es pr�c�demment
-    if (parametres.getTheme()==0)
+    if (parametres.getTheme() == 0)
     {
-    renderText("Personnalisez votre grille !", posX_texte_titre, posY_texte_titre, noir);
-    renderText("Largeur: " + std::to_string(grille.getLargeur()), posX_texte, posY_largeur, noir);
-    renderText("Hauteur: " + std::to_string(grille.getHauteur()), posX_texte, posY_hauteur, noir);
-    renderText("Mines: " + std::to_string(grille.getNombreMines()), posX_texte, posY_mines, noir);
+        renderText("Personnalisez votre grille !", posX_texte_titre, posY_texte_titre, noir);
+        renderText("Largeur: " + std::to_string(grille.getLargeur()), posX_texte, posY_largeur, noir);
+        renderText("Hauteur: " + std::to_string(grille.getHauteur()), posX_texte, posY_hauteur, noir);
+        renderText("Mines: " + std::to_string(grille.getNombreMines()), posX_texte, posY_mines, noir);
     }
-    else if (parametres.getTheme()==1)
+    else if (parametres.getTheme() == 1)
     {
-    renderText("Personnalisez votre grille !", posX_texte_titre, posY_texte_titre, blanc);
-    renderText("Largeur: " + std::to_string(grille.getLargeur()), posX_texte, posY_largeur, blanc);
-    renderText("Hauteur: " + std::to_string(grille.getHauteur()), posX_texte, posY_hauteur, blanc);
-    renderText("Mines: " + std::to_string(grille.getNombreMines()), posX_texte, posY_mines, blanc);
+        renderText("Personnalisez votre grille !", posX_texte_titre, posY_texte_titre, blanc);
+        renderText("Largeur: " + std::to_string(grille.getLargeur()), posX_texte, posY_largeur, blanc);
+        renderText("Hauteur: " + std::to_string(grille.getHauteur()), posX_texte, posY_hauteur, blanc);
+        renderText("Mines: " + std::to_string(grille.getNombreMines()), posX_texte, posY_mines, blanc);
     }
 
     // Largeur
@@ -296,19 +296,17 @@ void AffichagePersonalisation::render(const Grille &grille,const Parametres & pa
     // Boutons Charger et Jouer
     SDL_RenderCopy(renderer, textures["charger"], nullptr, &charger);
     SDL_RenderCopy(renderer, textures["jouer"], nullptr, &jouer);
-    if (parametres.getTheme()==0) SDL_RenderCopy(renderer, textures["fleche_arriere"], nullptr, &boutonRevenirArriere);
-    else SDL_RenderCopy(renderer, textures["fleche_arriere_nuit"], nullptr, &boutonRevenirArriere);
+    if (parametres.getTheme() == 0)
+        SDL_RenderCopy(renderer, textures["fleche_arriere"], nullptr, &boutonRevenirArriere);
+    else
+        SDL_RenderCopy(renderer, textures["fleche_arriere_nuit"], nullptr, &boutonRevenirArriere);
 
     SDL_RenderPresent(renderer);
 }
 
-
-
-
-
 void AffichagePersonalisation::freeTextures()
 {
-    for (auto& pair : textures)
+    for (auto &pair : textures)
     {
         if (pair.second)
         {
@@ -318,27 +316,24 @@ void AffichagePersonalisation::freeTextures()
     textures.clear();
 }
 
+// Accesseurs pour les différentes zones de clic
+const SDL_Rect &AffichagePersonalisation::getMoins10_L() const { return moins10_L; }
+const SDL_Rect &AffichagePersonalisation::getMoins1_L() const { return moins1_L; }
+const SDL_Rect &AffichagePersonalisation::getPlus1_L() const { return plus1_L; }
+const SDL_Rect &AffichagePersonalisation::getPlus10_L() const { return plus10_L; }
 
+const SDL_Rect &AffichagePersonalisation::getMoins10_H() const { return moins10_H; }
+const SDL_Rect &AffichagePersonalisation::getMoins1_H() const { return moins1_H; }
+const SDL_Rect &AffichagePersonalisation::getPlus1_H() const { return plus1_H; }
+const SDL_Rect &AffichagePersonalisation::getPlus10_H() const { return plus10_H; }
 
-const SDL_Rect& AffichagePersonalisation:: getMoins10_L() const { return moins10_L; }
-const SDL_Rect& AffichagePersonalisation:: getMoins1_L() const { return moins1_L; }
-const SDL_Rect& AffichagePersonalisation:: getPlus1_L() const { return plus1_L; }
-const SDL_Rect& AffichagePersonalisation:: getPlus10_L() const { return plus10_L; }
+const SDL_Rect &AffichagePersonalisation::getMoins100_M() const { return moins100_M; }
+const SDL_Rect &AffichagePersonalisation::getMoins10_M() const { return moins10_M; }
+const SDL_Rect &AffichagePersonalisation::getMoins1_M() const { return moins1_M; }
+const SDL_Rect &AffichagePersonalisation::getPlus1_M() const { return plus1_M; }
+const SDL_Rect &AffichagePersonalisation::getPlus10_M() const { return plus10_M; }
+const SDL_Rect &AffichagePersonalisation::getPlus100_M() const { return plus100_M; }
 
-const SDL_Rect& AffichagePersonalisation:: getMoins10_H() const { return moins10_H; }
-const SDL_Rect& AffichagePersonalisation:: getMoins1_H() const { return moins1_H; }
-const SDL_Rect& AffichagePersonalisation:: getPlus1_H() const { return plus1_H; }
-const SDL_Rect& AffichagePersonalisation:: getPlus10_H() const { return plus10_H; }
-
-const SDL_Rect& AffichagePersonalisation:: getMoins100_M() const { return moins100_M; }
-const SDL_Rect& AffichagePersonalisation:: getMoins10_M() const { return moins10_M; }
-const SDL_Rect& AffichagePersonalisation:: getMoins1_M() const { return moins1_M; }
-const SDL_Rect& AffichagePersonalisation:: getPlus1_M() const { return plus1_M; }
-const SDL_Rect& AffichagePersonalisation:: getPlus10_M() const { return plus10_M; }
-const SDL_Rect& AffichagePersonalisation:: getPlus100_M() const { return plus100_M; }
-
-const SDL_Rect& AffichagePersonalisation:: getCharger() const { return charger; }
-const SDL_Rect& AffichagePersonalisation:: getJouer() const { return jouer; }
-const SDL_Rect& AffichagePersonalisation:: getBoutonRevenirArriere() const { return boutonRevenirArriere; }
-
-
+const SDL_Rect &AffichagePersonalisation::getCharger() const { return charger; }
+const SDL_Rect &AffichagePersonalisation::getJouer() const { return jouer; }
+const SDL_Rect &AffichagePersonalisation::getBoutonRevenirArriere() const { return boutonRevenirArriere; }
