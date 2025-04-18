@@ -3,27 +3,23 @@
 #include "Parametres.h"
 #include <iomanip>
 
-
-
 #include <iostream>
-#include <cassert>  // Pour les assertions
-
+#include <cassert> // Pour les assertions
 
 using namespace std;
 
 // Constructeur du Jeu
 JeuConsole::JeuConsole()
-      :grille(9, 9, 10),
+    : grille(9, 9, 10),
       finJeu(false),
       victoire(false)
 
 {
-
 }
 
 // Destructeur
 JeuConsole::~JeuConsole()
-{   
+{
 }
 
 // D�marre une nouvelle partie avec un premier clic
@@ -81,23 +77,17 @@ void JeuConsole::afficherJeu() const
     }
 }
 
-
-
-
-
-
-
-
-
+// Lance le jeu en mode console : propose à l'utilisateur des choix...
 void JeuConsole::lancerJeuConsole()
 {
     int choix;
-    cout << "Choisissez la difficulte :"<<endl;
-    cout << "1. Facile (9x9, 9 mines)"<<endl;;
-    cout << "2. Moyen (16x16, 40 mines)"<<endl;
-    cout << "3. Difficile (30x16, 99 mines)"<<endl;
-    cout << "4. Personnalisee"<<endl;
-    cout << "5. Charger une configuration sauvegardee"<<endl;
+    cout << "Choisissez la difficulte :" << endl;
+    cout << "1. Facile (9x9, 9 mines)" << endl;
+    ;
+    cout << "2. Moyen (16x16, 40 mines)" << endl;
+    cout << "3. Difficile (30x16, 99 mines)" << endl;
+    cout << "4. Personnalisee" << endl;
+    cout << "5. Charger une configuration sauvegardee" << endl;
     cout << "Votre choix : ";
     cin >> choix;
 
@@ -143,7 +133,7 @@ void JeuConsole::lancerJeuConsole()
         largeur = parametres.getTailleGrille().first;
         hauteur = parametres.getTailleGrille().second;
         mines = parametres.getNbMines();
-        cout << "Configuration chargee : " << largeur << "x" << hauteur << ", " << mines << " mines."<<endl;
+        cout << "Configuration chargee : " << largeur << "x" << hauteur << ", " << mines << " mines." << endl;
         break;
     default:
         cout << "Choix invalide. Abandon." << endl;
@@ -154,11 +144,11 @@ void JeuConsole::lancerJeuConsole()
     if (choix >= 1 && choix <= 4)
     {
         int saveChoice;
-        cout << "Voulez-vous sauvegarder cette configuration ? : "<<endl;
-        cout<<"1. Oui"<<endl;
-        cout<<"2. Non"<<endl;
+        cout << "Voulez-vous sauvegarder cette configuration ? : " << endl;
+        cout << "1. Oui" << endl;
+        cout << "2. Non" << endl;
         cin >> saveChoice;
-        if (saveChoice ==1)
+        if (saveChoice == 1)
         {
             parametres.setTailleGrille({largeur, hauteur});
             parametres.setNbMines(mines);
@@ -172,7 +162,7 @@ void JeuConsole::lancerJeuConsole()
     jouerEnConsole();
 }
 
-
+// Permettre de jouer en mode console.
 void JeuConsole::jouerEnConsole()
 {
     int x, y;
@@ -226,32 +216,29 @@ void JeuConsole::jouerEnConsole()
             cout << "Action invalide. Utilisez R pour reveler ou D pour drapeau." << endl;
         }
     }
-
 }
-
-
 
 // Test de r�gression
 void JeuConsole::testRegression()
 {
-    JeuConsole testJeu,testJeu1,testJeu2;
+    JeuConsole testJeu, testJeu1, testJeu2;
     assert(!testJeu.finJeu);
     assert(!testJeu.victoire);
     testJeu.demarrerJeu(0, 0);
     assert(testJeu.finJeu == false);
     assert(testJeu.victoire == false);
     testJeu1.grille.basculerDrapeau(2, 2);
-    assert(testJeu1.grille.aDrapeau(2,2) == true);
+    assert(testJeu1.grille.aDrapeau(2, 2) == true);
     testJeu1.grille.basculerDrapeau(2, 2);
-    assert(testJeu1.grille.aDrapeau(2,2) == false);
+    assert(testJeu1.grille.aDrapeau(2, 2) == false);
 
     for (int y = 0; y < testJeu2.grille.getHauteur(); ++y)
     {
         for (int x = 0; x < testJeu2.grille.getLargeur(); ++x)
         {
-            if (!testJeu2.grille.contientMine(x,y))
+            if (!testJeu2.grille.contientMine(x, y))
             {
-                testJeu2.grille.revelerCase(x,y);
+                testJeu2.grille.revelerCase(x, y);
             }
         }
     }

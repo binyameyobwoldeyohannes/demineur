@@ -12,36 +12,33 @@
 
 using namespace std;
 
-
+// Constructeur de la classe Menu
 Menu::Menu(SDL_Window* window, SDL_Renderer* renderer,const Parametres & parametres)
-    : window(window),
-      renderer(renderer),
-      parametres(parametres),
-      choix(0)
+     : window(window),           // Initialisation de la fenêtre SDL
+      renderer(renderer),       // Initialisation du renderer SDL
+      parametres(parametres),   // Initialisation des paramètres du jeu
+      choix(0)                   // Initialisation du choix de l'utilisateur à 0 (aucune option sélectionnée)
 {
-
 }
 
-// Destructeur
+// Destructeur 
 Menu::~Menu()
 {
-
-
 }
 
-
+// Méthode permettant de gérer l'affichage et les interactions du menu
 void Menu::choisirMenu()
 {
-    SDL_Event event;
-    bool quitter = false;
-    bool pleinEcran = false;
+    SDL_Event event;            // Événement pour capturer les actions de l'utilisateur
+    bool quitter = false;       // Variable pour savoir si on doit quitter le menu
+    bool pleinEcran = false;    // Variable indiquant si le jeu est en plein écran
 
     AffichageMenu affichageMenu(renderer);
 //std::unique_ptr<AffichageMenu> affichageMenu = std::make_unique<AffichageMenu>(renderer);
 
-    int windowWidth, windowHeight;
-    int lastWindowWidth = -1, lastWindowHeight = -1;
-    vector<SDL_Rect> boutons;
+    int windowWidth, windowHeight;         // Variables pour la largeur et la hauteur de la fenêtre
+    int lastWindowWidth = -1, lastWindowHeight = -1; // Variables pour mémoriser la taille de la fenêtre précédente
+    vector<SDL_Rect> boutons;              // Liste des boutons à afficher dans le menu
 
     SDL_GetRendererOutputSize(renderer, &windowWidth, &windowHeight);
 
@@ -161,7 +158,7 @@ void Menu::choisirMenu()
 
 }
 
-
+// Méthode permettant de basculer entre le mode plein écran et le mode fenêtre
 void Menu::basculerPleinecran()
 {
     Uint32 flags = SDL_GetWindowFlags(window);
@@ -179,6 +176,5 @@ void Menu::basculerPleinecran()
     }
 }
 
-
-
+// Méthode d'accès pour obtenir le choix effectué par l'utilisateur
 int Menu:: getChoix() const {return choix;}

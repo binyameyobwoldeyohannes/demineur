@@ -7,28 +7,25 @@
 #include "Parametres.h"
 #include "Audio.h"
 #include <iostream>
-#include <cassert>  // Pour les assertions
-
+#include <cassert> // Pour les assertions
 
 using namespace std;
 
-
-Niveau::Niveau(SDL_Window* window, SDL_Renderer* renderer,const Parametres & parametres)
+// Constructeur
+Niveau::Niveau(SDL_Window *window, SDL_Renderer *renderer, const Parametres &parametres)
     : window(window),
       renderer(renderer),
       parametres(parametres),
       choix(0)
 {
-
 }
 
 // Destructeur
 Niveau::~Niveau()
 {
-
 }
 
-
+// Méthode pour gérer le menu de sélection du niveau
 void Niveau::choisirNiveau()
 {
     AffichageNiveau affichageNiveau(renderer);
@@ -42,13 +39,12 @@ void Niveau::choisirNiveau()
 
     if (windowWidth < 1125 && windowHeight < 1300)
     {
-        SDL_SetWindowSize(window, 512, 640);
+        SDL_SetWindowSize(window, 512, 640); // Taille d'écran plus petite
     }
     else
     {
         pleinEcran = true;
     }
-
 
     while (!quitter)
     {
@@ -66,10 +62,8 @@ void Niveau::choisirNiveau()
         {
             if (event.type == SDL_QUIT)
             {
-                choix=0;
+                choix = 0;
                 quitter = true;
-
-
             }
             else if (event.type == SDL_KEYDOWN)
             {
@@ -96,60 +90,62 @@ void Niveau::choisirNiveau()
                 SDL_Point clic = {x, y};
                 if (SDL_PointInRect(&clic, &affichageNiveau.getBoutonRevenirArriere()))
                 {
-                    choix=6;
-                    if (parametres.getSon()) audio.jouerSon("clic");
-                    quitter=true;
+                    choix = 6;
+                    if (parametres.getSon())
+                        audio.jouerSon("clic");
+                    quitter = true;
                 }
                 else
                 {
 
-
-                for (unsigned int i = 0; i < boutons.size(); ++i)
-                {
-                    const SDL_Rect& bouton = boutons[i];
-
-                    if (x >= bouton.x && x <= bouton.x + bouton.w &&
-                        y >= bouton.y && y <= bouton.y + bouton.h)
+                    for (unsigned int i = 0; i < boutons.size(); ++i)
                     {
-                        switch (i + 1)
+                        const SDL_Rect &bouton = boutons[i];
+
+                        if (x >= bouton.x && x <= bouton.x + bouton.w &&
+                            y >= bouton.y && y <= bouton.y + bouton.h)
                         {
-                        case 1:
-                            cout << "Niveau Facile selectionn�" << endl;
-                            if (parametres.getSon()) audio.jouerSon("clic");
-                            choix=1;
-                            quitter = true;
-                            break;
+                            switch (i + 1)
+                            {
+                            case 1:
+                                cout << "Niveau Facile selectionn�" << endl;
+                                if (parametres.getSon())
+                                    audio.jouerSon("clic");
+                                choix = 1;
+                                quitter = true;
+                                break;
 
-                        case 2:
-                            cout << "Niveau Moyen selectionne" << endl;
-                            if (parametres.getSon()) audio.jouerSon("clic");
-                            choix=2;
-                            quitter = true;
-                            break;
+                            case 2:
+                                cout << "Niveau Moyen selectionne" << endl;
+                                if (parametres.getSon())
+                                    audio.jouerSon("clic");
+                                choix = 2;
+                                quitter = true;
+                                break;
 
-                        case 3:
-                            cout << "Niveau Difficile selectionne" << endl;
-                            if (parametres.getSon()) audio.jouerSon("clic");
-                            choix=3;
-                            quitter = true;
-                            break;
+                            case 3:
+                                cout << "Niveau Difficile selectionne" << endl;
+                                if (parametres.getSon())
+                                    audio.jouerSon("clic");
+                                choix = 3;
+                                quitter = true;
+                                break;
 
-                        default:
+                            default:
+                                break;
+                            }
                             break;
                         }
-                        break;
                     }
-                }}
+                }
             }
         }
 
-        affichageNiveau.render(boutons,parametres);
+        affichageNiveau.render(boutons, parametres);
     }
-
-
 }
 
-
+// Fonction pour basculer entre le mode plein écran et le mode fenêtre
 void Niveau::basculerPleinecran()
 {
     Uint32 flags = SDL_GetWindowFlags(window);
@@ -167,6 +163,5 @@ void Niveau::basculerPleinecran()
     }
 }
 
-
-
-int Niveau:: getChoix() const {return choix;}
+// Retourner le choix de l'utilisateur (niveau sélectionné)
+int Niveau::getChoix() const { return choix; }

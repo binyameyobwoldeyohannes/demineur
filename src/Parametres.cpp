@@ -5,46 +5,40 @@
 
 using namespace std;
 
-//
-// Constructeur : Valeurs par défaut
-//
+// Constructeur : Valeurs par dï¿½faut
 Parametres::Parametres()
-    : difficulte(0), tailleGrille({9, 9}), nbMines(10), modeJeu(0), theme(0), secondeChance(true), son(false),tempsDifficulte(0) {}
+    : difficulte(0), tailleGrille({9, 9}), nbMines(10), modeJeu(0), theme(0), secondeChance(true), son(false),tempsDifficulte(0) 
+    {}
 
 Parametres::Parametres(int difficulte, int largeur,int hauteur,int nb,int mode, int t, bool chance, bool son,int tempsDifficulte)
     : difficulte(difficulte), tailleGrille({largeur, hauteur}), nbMines(nb), modeJeu(mode), theme(t), secondeChance(chance), son(son),tempsDifficulte(tempsDifficulte)
-     {}
+    {}
 
-//
 // Destructeur
-//
 Parametres::~Parametres() {}
 
-//
-// Chargement des paramètres depuis un fichier
-//
+// Chargement des paramï¿½tres depuis un fichier
 void Parametres::load() {
     ifstream file("config.txt");
     if (!file) {
-        cerr << "Aucune configuration trouvée. Utilisation des paramètres par défaut." << endl;
+        cerr << "Aucune configuration trouvï¿½e. Utilisation des paramï¿½tres par dï¿½faut." << endl;
         return;
     }
 
-    file >> difficulte;
-    file >> tailleGrille.first >> tailleGrille.second;
-    file >> nbMines;
-    file >> modeJeu;
-    file >> theme;
-    file >> secondeChance;
-    file >> son;
-    file >> tempsDifficulte;
+    file >> difficulte;  // Lecture de la difficultÃ© 
+    file >> tailleGrille.first >> tailleGrille.second;  // Lecture de la taille de la grille 
+    file >> nbMines;  // Lecture du nombre de mines
+    file >> modeJeu;  // Lecture du mode de jeu 
+    file >> theme;  // Lecture du thÃ¨me 
+    file >> secondeChance;  // Lecture de la possibilitÃ© de seconde chance (true ou false)
+    file >> son;  // Lecture du paramÃ¨tre du son (true pour activÃ©, false pour dÃ©sactivÃ©)
+    file >> tempsDifficulte;  // Lecture du temps de difficultÃ© 
+
 
     file.close();
 }
 
-//
-// Sauvegarde des paramètres dans un fichier
-//
+// Sauvegarde des paramï¿½tres dans un fichier
 void Parametres::save() const {
     ofstream file("config.txt");
     if (!file) {
@@ -65,9 +59,7 @@ void Parametres::save() const {
     file.close();
 }
 
-//
 // Getters et Setters
-//
 int Parametres::getDifficulte() const {
     return difficulte;
 }
@@ -149,7 +141,7 @@ void Parametres::testRegression() {
     // Sauvegarde dans le fichier
     p1.save();
 
-    // Création d'un nouvel variable  et chargement
+    // Crï¿½ation d'un nouvel variable  et chargement
     Parametres p2;
     p2.load();
 

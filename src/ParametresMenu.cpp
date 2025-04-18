@@ -7,35 +7,30 @@
 #include "Parametres.h"
 #include "Audio.h"
 #include <iostream>
-#include <cassert>  // Pour les assertions
-
+#include <cassert> // Pour les assertions
 
 using namespace std;
 
-
-ParametresMenu::ParametresMenu(SDL_Window* window, SDL_Renderer* renderer,Parametres & parametres )
+ParametresMenu::ParametresMenu(SDL_Window *window, SDL_Renderer *renderer, Parametres &parametres)
     : window(window),
       renderer(renderer),
       parametres(parametres),
       choixRevenir(false)
 {
-
 }
 
 // Destructeur
 ParametresMenu::~ParametresMenu()
 {
-
-
 }
 
-
+// Pour permettre de choisir les paramètres dans le menu
 void ParametresMenu::choisirParametres()
 {
     SDL_Event event;
     bool quitter = false;
     bool pleinEcran = false;
-    AffichageParametresMenu affichageParametresMenu (renderer);
+    AffichageParametresMenu affichageParametresMenu(renderer);
 
     int windowWidth, windowHeight;
 
@@ -59,8 +54,6 @@ void ParametresMenu::choisirParametres()
             if (event.type == SDL_QUIT)
             {
                 quitter = true;
-
-
             }
             else if (event.type == SDL_KEYDOWN)
             {
@@ -94,7 +87,8 @@ void ParametresMenu::choisirParametres()
                 {
                     if (SDL_PointInRect(&clic, &affichageParametresMenu.getActiverModeNuit()))
                     {
-                        if (parametres.getSon()) audio.jouerSon("clic");
+                        if (parametres.getSon())
+                            audio.jouerSon("clic");
                         parametres.setTheme(1);
                     }
                 }
@@ -102,7 +96,8 @@ void ParametresMenu::choisirParametres()
                 {
                     if (SDL_PointInRect(&clic, &affichageParametresMenu.getDesactiverModeNuit()))
                     {
-                        if (parametres.getSon()) audio.jouerSon("clic");
+                        if (parametres.getSon())
+                            audio.jouerSon("clic");
                         parametres.setTheme(0);
                     }
                 }
@@ -123,12 +118,13 @@ void ParametresMenu::choisirParametres()
                     }
                 }
 
-// Pour la seconde chance :
+                // Pour la seconde chance :
                 if (parametres.getSecondeChance())
                 {
                     if (SDL_PointInRect(&clic, &affichageParametresMenu.getDesactiverSecondeChance()))
                     {
-                        if (parametres.getSon()) audio.jouerSon("clic");
+                        if (parametres.getSon())
+                            audio.jouerSon("clic");
                         parametres.setSecondeChance(false);
                     }
                 }
@@ -136,31 +132,28 @@ void ParametresMenu::choisirParametres()
                 {
                     if (SDL_PointInRect(&clic, &affichageParametresMenu.getActiverSecondeChance()))
                     {
-                        if (parametres.getSon()) audio.jouerSon("clic");
+                        if (parametres.getSon())
+                            audio.jouerSon("clic");
                         parametres.setSecondeChance(true);
                     }
                 }
 
                 if (SDL_PointInRect(&clic, &affichageParametresMenu.getBoutonRevenirArriere()))
                 {
-                    choixRevenir=true;
-                    if (parametres.getSon()) audio.jouerSon("clic");
-                    quitter=true;
+                    choixRevenir = true;
+                    if (parametres.getSon())
+                        audio.jouerSon("clic");
+                    quitter = true;
                 }
-
-
             }
         }
 
         affichageParametresMenu.render(parametres);
-
     }
     parametres.save();
-
-
 }
 
-
+// Gère le changement de mode de la fenêtre entre plein écran et mode
 void ParametresMenu::basculerPleinecran()
 {
     Uint32 flags = SDL_GetWindowFlags(window);
@@ -178,11 +171,8 @@ void ParametresMenu::basculerPleinecran()
     }
 }
 
-
-bool ParametresMenu:: getChoixRevenir() const
+// Getter pour le choix de revenir en arrière
+bool ParametresMenu::getChoixRevenir() const
 {
     return choixRevenir;
 }
-
-
-

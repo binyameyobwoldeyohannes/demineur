@@ -14,7 +14,7 @@
 
 using namespace std;
 
-
+// Constructeur 
 Personalisation::Personalisation(SDL_Window* window, SDL_Renderer* renderer,Parametres & parametres)
     : window(window),
       renderer(renderer),
@@ -24,17 +24,14 @@ Personalisation::Personalisation(SDL_Window* window, SDL_Renderer* renderer,Para
       choixMines(-1),
       choixRevenir(false)
 {
-
 }
 
 // Destructeur
 Personalisation::~Personalisation()
 {
-
-
 }
 
-
+// Gérer la personnalisation du jeu
 void Personalisation::choisirPersonalisation()
 {
     SDL_Event event;
@@ -206,7 +203,7 @@ void Personalisation::choisirPersonalisation()
 
 }
 
-
+// Pour basculer entre le plein écran et le mode fenêtre
 void Personalisation::basculerPleinecran()
 {
     Uint32 flags = SDL_GetWindowFlags(window);
@@ -224,12 +221,8 @@ void Personalisation::basculerPleinecran()
     }
 }
 
-
-
+// Getters pour récupérer les choix de la personnalisation
 int Personalisation:: getChoixLargeur() const {return choixLargeur;}
 int Personalisation:: getChoixHauteur() const {return choixHauteur;}
 int Personalisation:: getChoixMines() const {return choixMines;}
 bool Personalisation:: getChoixRevenir() const {return choixRevenir;}
-
-
-

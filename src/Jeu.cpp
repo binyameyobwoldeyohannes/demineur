@@ -33,14 +33,12 @@ Jeu::Jeu(SDL_Window* window, SDL_Renderer* renderer)
       victoire(false),
       quitterApplication(false)
 {
-    parametres.load();
+    parametres.load(); // Charge les paramètres (son, thème, etc.)
 }
 
 // Destructeur
 Jeu::~Jeu()
 {
-
-
 }
 
 // D�marre une nouvelle partie avec un premier clic
@@ -76,21 +74,23 @@ void Jeu::verifierVictoire()
 
 }
 
+// Lance la boucle principale du jeu : menu, sélection de mode et redirection
 void Jeu::lancerJeuAffichage()
 {
     Menu menu(window,renderer,parametres);
-    menu.choisirMenu();
+    menu.choisirMenu(); // Affiche le menu principal
     parametres.setModeJeu(menu.getChoix());
 
 
     if (parametres.getModeJeu() == 1 || parametres.getModeJeu() == 3 || parametres.getModeJeu() == 4 || parametres.getModeJeu() == 5 )
     {
-        lancerNiveau();
+        lancerNiveau(); // Mode basé sur niveaux prédéfinis
     }
     else if (parametres.getModeJeu() == 2) lancerPersonalisation();
     else if (parametres.getModeJeu() == 6) lancerParametres();
 }
 
+// Sélection du niveau de difficulté dans les modes paramétrés
 void Jeu::lancerNiveau()
 {
     Niveau niveau(window,renderer,parametres);
@@ -105,13 +105,13 @@ void Jeu::lancerNiveau()
         else if (parametres.getDifficulte()==3) jouerAvecAffichage(30, 16, 99);
     }
 
-
 }
 
+// Sélection du temps pour le mode compétition, puis lancement du jeu
 void Jeu::lancerCompetition()
 {
     Competition competition(window,renderer,parametres);
-    competition.choisirTemps();
+    competition.choisirTemps(); // Affiche choix 1, 3 ou 5 minutes
     parametres.setTempsDifficulte(competition.getChoix());
     if (parametres.getTempsDifficulte()==1 || parametres.getTempsDifficulte()==2 || parametres.getTempsDifficulte()==3)
     {
@@ -123,6 +123,7 @@ void Jeu::lancerCompetition()
     else if (parametres.getTempsDifficulte()==6) lancerNiveau();
 }
 
+// Mode de personnalisation manuel des dimensions et nombre de mines
 void Jeu::lancerPersonalisation()
 {
     Personalisation personalisation(window,renderer,parametres);
@@ -130,6 +131,7 @@ void Jeu::lancerPersonalisation()
     if (personalisation.getChoixRevenir()) lancerJeuAffichage();
     else if (personalisation.getChoixLargeur()!= -1 && personalisation.getChoixHauteur()!=-1 && personalisation.getChoixMines()!=-1 )
     {
+        // Applique les choix et sauvegarde
         parametres.setTailleGrille({personalisation.getChoixLargeur(),personalisation.getChoixHauteur()});
         parametres.setNbMines(personalisation.getChoixMines());
         parametres.save();
@@ -139,15 +141,17 @@ void Jeu::lancerPersonalisation()
 
 }
 
+// Écran des paramètres (son, thème), puis retour selon choix utilisateur
 void Jeu::lancerParametres()
 {
     ParametresMenu parametresMenu(window,renderer,parametres);
     parametresMenu.choisirParametres();
-    parametres.load();
+    parametres.load(); // Recharge les paramètres en cas de modification
     if (parametresMenu.getChoixRevenir()) lancerJeuAffichage();
 
 }
 
+// Boucle de jeu principale avec rendu, gestion des clics et chrono
 void Jeu::jouerAvecAffichage(int largeur, int hauteur, int mines)
 {
     finJeu = false;
@@ -155,13 +159,13 @@ void Jeu::jouerAvecAffichage(int largeur, int hauteur, int mines)
     bool quitter = false;
     bool pleinEcran = false;
     Affichage affichage(renderer);
-    grille = Grille(largeur, hauteur, mines);
+    grille = Grille(largeur, hauteur, mines); // Initialise nouvelle grille
     int l_taille, h_taille;
     SDL_GetRendererOutputSize(renderer, &l_taille, &h_taille);
-    secondeChance=parametres.getSecondeChance();
+    secondeChance=parametres.getSecondeChance(); // Option seconde chance
     if (parametres.getModeJeu()==5)
     {
-        grille.genererGrilleInverse();
+        grille.genererGrilleInverse(); // Mode inverse : révéler les mines
         affichage.startChrono();
     }
 
@@ -174,17 +178,19 @@ void Jeu::jouerAvecAffichage(int largeur, int hauteur, int mines)
         pleinEcran = true;
     }
 
-    bool premierClic = true;
+    bool premierClic = true; // Garde le chrono en attente jusqu'au premier clic
     SDL_Event event;
 
     while (!finJeu && !quitter && !quitterApplication)
     {
         if (parametres.getModeJeu()==4)
         {
+            // Mode compétition : fin si chrono atteint 0
             if (affichage.getElapsedTime()==0) finJeu=true;
         }
         while (SDL_PollEvent(&event))
         {
+            // Gestion des événements : quitter, plein écran, redimensionnement...
             if (event.type == SDL_QUIT)
             {
                 quitter = true;
@@ -209,7 +215,8 @@ void Jeu::jouerAvecAffichage(int largeur, int hauteur, int mines)
                     }
                 }
             }
-
+            
+            // Gestion des clics souris pour révéler ou poser/enlever drapeau
             if (event.type == SDL_MOUSEBUTTONDOWN)
             {
                 int x, y;
@@ -359,18 +366,18 @@ void Jeu::jouerAvecAffichage(int largeur, int hauteur, int mines)
         affichage.finChrono();
         finirJeu(victoire, temps);
     }
-
-
 }
 
+// Affiche l'écran de fin de partie et permet au joueur de choisir entre rejouer ou retourner au menu.
 void Jeu::finirJeu(bool gagner, int temps)
 {
     AffichageFin affichageFin(renderer);
-    bool quitter = false;
-    SDL_Event event;
-    int choix=0;
-    bool pleinEcran = false;
-    int windowWidth, windowHeight;
+    bool quitter = false;             // Indique si on doit quitter la boucle d'affichage
+    SDL_Event event;                  // Événement SDL pour capter les interactions utilisateur
+    int choix = 0;                    // Choix final de l'utilisateur : 1 = rejouer, 2 = menu
+    bool pleinEcran = false;          // Statut du plein écran
+    int windowWidth, windowHeight;    // Dimensions actuelles de la fenêtre
+
     SDL_GetRendererOutputSize(renderer, &windowWidth, &windowHeight);
     if (windowWidth < 1125 && windowHeight < 1005)
     {
@@ -394,6 +401,7 @@ void Jeu::finirJeu(bool gagner, int temps)
             }
             else if (event.type == SDL_KEYDOWN)
             {
+                // Basculer plein écran si F11 est pressée
                 if (event.key.keysym.sym == SDLK_F11)
                 {
                     basculerPleinecran();
@@ -410,10 +418,11 @@ void Jeu::finirJeu(bool gagner, int temps)
                     }
                 }
             }
+            // Gestion des clics souris
             else if (event.type == SDL_MOUSEBUTTONDOWN && event.button.button == SDL_BUTTON_LEFT)
             {
                 int x, y;
-                SDL_GetMouseState(&x, &y);
+                SDL_GetMouseState(&x, &y);  // Récupère la position du clic
                 SDL_Point clic = {x, y};
 
                 if (SDL_PointInRect(&clic, &affichageFin.getDest_rejouer()))
@@ -432,15 +441,14 @@ void Jeu::finirJeu(bool gagner, int temps)
             }
         }
 
-
         affichageFin.render(grille, gagner, temps,parametres);
     }
 
-
-    if (choix==1) reJouer();
-    if (choix==2) lancerJeuAffichage();
+    if (choix==1) reJouer();    // Si l'utilisateur a choisi de rejouer, relancer une partie
+    if (choix==2) lancerJeuAffichage();     // Si l'utilisateur a choisi de revenir au menu principal
 }
 
+// Relance une nouvelle partie
 void Jeu::reJouer()
 {
     if (parametres.getModeJeu()==1 || parametres.getModeJeu()==3 || parametres.getModeJeu()==4 || parametres.getModeJeu()==5)
@@ -448,19 +456,15 @@ void Jeu::reJouer()
         if (parametres.getDifficulte()==1)
         {
             jouerAvecAffichage(9,9,10);
-
         }
         else if (parametres.getDifficulte()==2)
         {
             jouerAvecAffichage(16,16,40);
-
         }
         else if (parametres.getDifficulte()==3)
         {
             jouerAvecAffichage(30,16,99);
-
         }
-
     }
     if (parametres.getModeJeu()==2)
     {
@@ -469,6 +473,7 @@ void Jeu::reJouer()
     }
 }
 
+// Ajuster la taille de la fenêtre en fonction de la taille de la grille de jeu
 void Jeu::basculerPleinecran()
 {
     Uint32 flags = SDL_GetWindowFlags(window);
@@ -486,12 +491,14 @@ void Jeu::basculerPleinecran()
     }
 }
 
+// Redimensionne dynamiquement la fenêtre du jeu en fonction de la taille de la grille
 void Jeu::redimensionnerJeu()
 {
     int taille_ecran_largeur = grille.getLargeur() * 32;
     int taille_ecran_hauteur = grille.getHauteur() * 40;
-    int taille_ecran_largeur_minimale = 224;
-    int taille_ecran_hauteur_minimale = 280;
+    int taille_ecran_largeur_minimale = 224; // Définition de la largeur minimale de la fenêtre
+    int taille_ecran_hauteur_minimale = 280; // Définition de la hauteur minimale de la fenêtre
+    // Cas où la grille est plus petite que 7x7 : on fixe la taille minimale pour ne pas avoir une fenêtre trop petite
     if (grille.getLargeur() < 7 && grille.getHauteur() < 7)
     {
         SDL_SetWindowSize(window, taille_ecran_largeur_minimale, taille_ecran_hauteur_minimale);
