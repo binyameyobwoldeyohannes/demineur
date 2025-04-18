@@ -39,15 +39,6 @@ public:
      */
     void jouerSon(const std::string& soundId);
 
-    /**
-     * @brief Lance la musique de fond en boucle.
-     */
-    void jouerMusique();
-
-    /**
-     * @brief Arrête la musique de fond.
-     */
-    void stopMusique();
 };
 
 #endif // AUDIO_H

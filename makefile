@@ -42,6 +42,10 @@ bin/test$(EXE): obj/Test.o obj/Cellule.o obj/Grille.o obj/Jeu.o obj/JeuConsole.o
 obj/%.o: src/%.cpp
 	g++ -g -Wall -c $< -o $@
 
+docu: doc/doxyfile
+	doxygen doc/doxyfile
+
+
 # Cible pour nettoyer
 clean:
-	rm -rf obj/*.o bin/test bin/test2 bin/test3 bin/test4 bin/test5 bin/test6 bin/test7 bin/test8 bin/test9 bin/*.exe
+	rm -rf obj/*.o bin/test bin/test2 bin/test3 bin/test4 bin/test5 bin/test6 bin/test7 bin/test8 bin/test9 bin/*.exe doc/html

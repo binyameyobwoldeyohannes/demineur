@@ -5,17 +5,17 @@
 #include <string>
 
 /**
- * @brief La classe Parametres gère la configuration du jeu de démineur.
+ * @brief La classe Parametres gï¿½re la configuration du jeu de dï¿½mineur.
  *
- * Elle permet de configurer la difficulté, la taille de la grille, le nombre de mines,
- * le mode de jeu, le thème graphique et le son. Elle offre également des méthodes pour sauvegarder
+ * Elle permet de configurer la difficultï¿½, la taille de la grille, le nombre de mines,
+ * le mode de jeu, le thï¿½me graphique et le son. Elle offre ï¿½galement des mï¿½thodes pour sauvegarder
  * et charger la configuration utilisateur.
  */
 class Parametres {
 public:
     /**
-     * @brief Constructeur par défaut.
-     * Initialise les paramètres avec des valeurs par défaut.
+     * @brief Constructeur par dï¿½faut.
+     * Initialise les paramï¿½tres avec des valeurs par dï¿½faut.
      */
     Parametres();
     Parametres(int difficulte, int largeur,int hauteur,int nb,int mode, int t,bool secondeChance, bool audio,int tempsDifficulte);
@@ -36,14 +36,14 @@ public:
     void save() const;
 
     /**
-     * @brief Obtient le niveau de difficulté.
-     * @return Niveau de difficulté.
+     * @brief Obtient le niveau de difficultï¿½.
+     * @return Niveau de difficultï¿½.
      */
     int getDifficulte() const;
 
     /**
-     * @brief Définit le niveau de difficulté.
-     * @param diff Nouveau niveau de difficulté.
+     * @brief Dï¿½finit le niveau de difficultï¿½.
+     * @param diff Nouveau niveau de difficultï¿½.
      */
     void setDifficulte(int diff);
 
@@ -54,7 +54,7 @@ public:
     std::pair<int, int> getTailleGrille() const;
 
     /**
-     * @brief Définit la taille de la grille.
+     * @brief Dï¿½finit la taille de la grille.
      * @param taille Une paire (largeur, hauteur).
      */
     void setTailleGrille(const std::pair<int, int>& taille);
@@ -66,7 +66,7 @@ public:
     int getNbMines() const;
 
     /**
-     * @brief Définit le nombre de mines.
+     * @brief Dï¿½finit le nombre de mines.
      * @param nb Nouveau nombre de mines.
      */
     void setNbMines(int nb);
@@ -78,20 +78,20 @@ public:
     int getModeJeu() const;
 
     /**
-     * @brief Définit le mode de jeu.
+     * @brief Dï¿½finit le mode de jeu.
      * @param mode Nouveau mode de jeu.
      */
     void setModeJeu(int mode);
 
     /**
-     * @brief Obtient le thème graphique.
-     * @return Thème graphique.
+     * @brief Obtient le thï¿½me graphique.
+     * @return Thï¿½me graphique.
      */
     int getTheme() const;
 
     /**
-     * @brief Définit le thème graphique.
-     * @param theme Nouveau thème graphique.
+     * @brief Dï¿½finit le thï¿½me graphique.
+     * @param theme Nouveau thï¿½me graphique.
      */
     void setTheme(int theme);
 
@@ -102,7 +102,7 @@ public:
     bool getSecondeChance() const;
 
     /**
-     * @brief Définit la seconde chance.
+     * @brief Dï¿½finit la seconde chance.
      * @param secondeChance bool.
      */
     void setSecondeChance(bool secondeChance);
@@ -114,35 +114,40 @@ public:
     bool getSon() const;
 
     /**
-     * @brief Définit le son.
+     * @brief Dï¿½finit le son.
      * @param son bool.
      */
     void setSon(bool son);
 
       /**
-     * @brief Obtient le niveau de difficulté du temps.
-     * @return Niveau de difficulté du temps.
+     * @brief Obtient le niveau de difficultï¿½ du temps.
+     * @return Niveau de difficultï¿½ du temps.
      */
     int getTempsDifficulte() const;
 
     /**
-     * @brief Définit le niveau de difficulté du temps.
-     * @param diff Nouveau niveau de difficulté du temps.
+     * @brief Dï¿½finit le niveau de difficultï¿½ du temps.
+     * @param diff Nouveau niveau de difficultï¿½ du temps.
      */
     void setTempsDifficulte(int diff);
 
+    /**
+     * @brief Lance un test de rÃ©gression sur les fonctionnalitÃ©s de la classe.
+     *
+     * Permet de vÃ©rifier que les principales fonctionnalitÃ©s de la classe fonctionnent correctement.
+     */
     static void testRegression();
 
 
 private:
-    int difficulte;                        ///< Niveau de difficulté du jeu.
-    std::pair<int, int> tailleGrille;       ///< Dimensions de la grille (largeur, hauteur).
+    int difficulte;                        ///< Niveau de difficultï¿½ du jeu.
+    std::pair<int, int> tailleGrille;      ///< Dimensions de la grille (largeur, hauteur).
     int nbMines;                           ///< Nombre de mines dans la grille.
     int modeJeu;                           ///< Mode de jeu.
-    int theme;                             ///< Thème graphique du jeu.
-    bool secondeChance;
-    bool son;
-    int tempsDifficulte;
+    int theme;                             ///< Thï¿½me graphique du jeu.
+    bool secondeChance;                    ///< Indique si la fonctionnalitÃ© "seconde chance" est activÃ©e.
+    bool son;                              ///< Indique si le son est activÃ©.
+    int tempsDifficulte;                   ///< Niveau de difficultÃ© du temps.
 };
 
 #endif // PARAMETRES_H

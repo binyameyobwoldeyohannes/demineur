@@ -7,44 +7,44 @@
 
 /**
  * @class ParametresMenu
- * @brief Gère la personalisation de la grille.
+ * @brief Gï¿½re la personalisation de la grille.
  *
- * Cette classe permet de selectionner la taille de la largeur,hauteur et mines, de détecter les clics sur les boutons,
- * et de basculer entre les modes plein écran et fenêtré.
+ * Cette classe permet de selectionner la taille de la largeur,hauteur et mines, de dï¿½tecter les clics sur les boutons,
+ * et de basculer entre les modes plein ï¿½cran et fenï¿½trï¿½.
  */
 class ParametresMenu {
 public:
     /**
-     * @brief Constructeur initialisant le renderer et la fenêtre SDL.
-     * @param window La fenêtre SDL associée à l'application.
-     * @param renderer Le renderer SDL utilisé pour le dessin.
+     * @brief Constructeur initialisant le renderer et la fenï¿½tre SDL.
+     * @param window La fenï¿½tre SDL associï¿½e ï¿½ l'application.
+     * @param renderer Le renderer SDL utilisï¿½ pour le dessin.
      * @param parametres Le parametres du jeu.
      */
     ParametresMenu(SDL_Window* window,SDL_Renderer* renderer, Parametres & parametres );
 
     /**
-     * @brief Destructeur libérant les ressources SDL.
+     * @brief Destructeur libï¿½rant les ressources SDL.
      */
     ~ParametresMenu();
 
     /**
-     * @brief Affiche le menu et gère les événements utilisateur.
+     * @brief Affiche le menu et gï¿½re les ï¿½vï¿½nements utilisateur.
      *
-     * Cette méthode contient la boucle principale de la personalisation, gère les clics sur les boutons,
-     * et met à jour l'affichage en fonction des interactions.
+     * Cette mï¿½thode contient la boucle principale de la personalisation, gï¿½re les clics sur les boutons,
+     * et met ï¿½ jour l'affichage en fonction des interactions.
      */
     void choisirParametres();
 
     /**
-     * @brief Bascule entre le mode plein écran et fenêtré.
+     * @brief Bascule entre le mode plein ï¿½cran et fenï¿½trï¿½.
      *
-     * Utilise la touche F11 pour activer/désactiver le plein écran.
+     * Utilise la touche F11 pour activer/dï¿½sactiver le plein ï¿½cran.
      */
     void basculerPleinecran();
 
 
     /**
-     * @brief Récupère le choix sélectionné dans le menu.
+     * @brief Rï¿½cupï¿½re le choix sï¿½lectionnï¿½ dans le menu.
      * @return bool Le resultat correspondant (true et false).
      */
     bool getChoixRevenir() const;
@@ -52,11 +52,11 @@ public:
 
 
 private:
-    SDL_Window* window;       ///< Fenêtre SDL de l'application.
+    SDL_Window* window;       ///< Fenï¿½tre SDL de l'application.
     SDL_Renderer* renderer;   ///< Renderer SDL pour l'affichage graphique.
-    Parametres parametres;
-    bool choixRevenir;               ///< Stocke le choix de l'utilisateur de revenir a l'arriere
-    Audio audio;
+    Parametres parametres;    ///< ParamÃ¨tres de configuration du jeu.
+    bool choixRevenir;        ///< Stocke le choix de l'utilisateur de revenir a l'arriere
+    Audio audio;              ///< Gestion des effets sonores
 
 
 };

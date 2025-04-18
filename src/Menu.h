@@ -7,55 +7,55 @@
 
 /**
  * @class Menu
- * @brief Gère l'affichage et les interactions du menu principal.
+ * @brief Gï¿½re l'affichage et les interactions du menu principal.
  *
- * Cette classe permet de naviguer dans les options du menu, de détecter les clics sur les boutons,
- * et de basculer entre les modes plein écran et fenêtré.
+ * Cette classe permet de naviguer dans les options du menu, de dï¿½tecter les clics sur les boutons,
+ * et de basculer entre les modes plein ï¿½cran et fenï¿½trï¿½.
  */
 class Menu {
 public:
     /**
-     * @brief Constructeur initialisant le renderer et la fenêtre SDL.
-     * @param window La fenêtre SDL associée à l'application.
-     * @param renderer Le renderer SDL utilisé pour le dessin.
+     * @brief Constructeur initialisant le renderer et la fenï¿½tre SDL.
+     * @param window La fenï¿½tre SDL associï¿½e ï¿½ l'application.
+     * @param renderer Le renderer SDL utilisï¿½ pour le dessin.
      * @param parametres Le parametres du jeu.
      */
     Menu(SDL_Window* window,SDL_Renderer* renderer,const Parametres & parametres );
 
     /**
-     * @brief Destructeur libérant les ressources SDL.
+     * @brief Destructeur libï¿½rant les ressources SDL.
      */
     ~Menu();
 
     /**
-     * @brief Affiche le menu et gère les événements utilisateur.
+     * @brief Affiche le menu et gï¿½re les ï¿½vï¿½nements utilisateur.
      *
-     * Cette méthode contient la boucle principale du menu, gère les clics sur les boutons,
-     * et met à jour l'affichage en fonction des interactions.
+     * Cette mï¿½thode contient la boucle principale du menu, gï¿½re les clics sur les boutons,
+     * et met ï¿½ jour l'affichage en fonction des interactions.
      */
     void choisirMenu();
 
     /**
-     * @brief Bascule entre le mode plein écran et fenêtré.
+     * @brief Bascule entre le mode plein ï¿½cran et fenï¿½trï¿½.
      *
-     * Utilise la touche F11 pour activer/désactiver le plein écran.
+     * Utilise la touche F11 pour activer/dï¿½sactiver le plein ï¿½cran.
      */
     void basculerPleinecran();
 
     /**
-     * @brief Récupère le choix sélectionné dans le menu.
-     * @return int La valeur correspondant à l'option choisie (1 à 5).
+     * @brief Rï¿½cupï¿½re le choix sï¿½lectionnï¿½ dans le menu.
+     * @return int La valeur correspondant ï¿½ l'option choisie (1 ï¿½ 5).
      */
     int getChoix() const;
 
 
 
 private:
-    SDL_Window* window;       ///< Fenêtre SDL de l'application.
+    SDL_Window* window;       ///< Fenï¿½tre SDL de l'application.
     SDL_Renderer* renderer;   ///< Renderer SDL pour l'affichage graphique.
-    Parametres parametres;
+    Parametres parametres;    ///< ParamÃ¨tres de configuration du jeu.
     int choix;                ///< Stocke le choix de l'utilisateur (1: Classique, 2: Personnalisation, etc.).
-    Audio audio;
+    Audio audio;              ///< Gestion des effets sonores
 };
 
 #endif // MENU_H

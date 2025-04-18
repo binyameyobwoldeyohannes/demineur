@@ -13,30 +13,30 @@ using namespace std;
 // Constructeur
 //
 Affichage::Affichage(SDL_Renderer* r)
-    : renderer(r), 
-      font(nullptr), 
-      chrono(false), 
-      elapsedTime(-1), 
-      ancienneLargeurFenetre(-1), 
-      ancienneHauteurFenetre(-1), 
-      ancienneGrilleLargeur(-1), 
-      ancienneGrilleHauteur(-1), 
-      celluleLargeur(0), 
-      celluleHauteur(0), 
-      marge(0), 
-      iconSize(0), 
-      iconSize_y(0), 
-      haut_y(0), 
-      horloge_x(0), 
-      drapeau_x(0), 
-      son_x(0), 
-      ancienneLargeurFenetrePos(0), 
-      ancienneHauteurFenetrePos(0), 
-      scoreTexte_x(0), 
-      horlogeTexte_x(0), 
-      drapeauTexte_x(0), 
-      activerSon({0, 0, 0, 0}), 
-      desactiverSon({0, 0, 0, 0}), 
+    : renderer(r),
+      font(nullptr),
+      chrono(false),
+      elapsedTime(-1),
+      ancienneLargeurFenetre(-1),
+      ancienneHauteurFenetre(-1),
+      ancienneGrilleLargeur(-1),
+      ancienneGrilleHauteur(-1),
+      celluleLargeur(0),
+      celluleHauteur(0),
+      marge(0),
+      iconSize(0),
+      iconSize_y(0),
+      haut_y(0),
+      horloge_x(0),
+      drapeau_x(0),
+      son_x(0),
+      ancienneLargeurFenetrePos(0),
+      ancienneHauteurFenetrePos(0),
+      scoreTexte_x(0),
+      horlogeTexte_x(0),
+      drapeauTexte_x(0),
+      activerSon({0, 0, 0, 0}),
+      desactiverSon({0, 0, 0, 0}),
       dest_drapeau({0, 0, 0, 0})
 {
     // Charger la police
@@ -760,10 +760,7 @@ int Affichage::getElapsedTime() const
     return elapsedTime ;
 }
 
-void Affichage::setElapsedTime(int t)
-{
-    elapsedTime=t ;
-}
+
 
 
 
