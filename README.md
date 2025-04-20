@@ -90,17 +90,17 @@ Contenu de l'archive :
     Le joueur doit découvrir une grille de cases sans cliquer sur une mine. Chaque case non minée
     dévoile un chiffre indiquant le nombre de mines présentes dans les cases adjacentes (8 cases si
     ils ne sont pas au bord, inclut les diagonales).
-        • Déroulement d'une partie :
-            o Début : Le joueur choisit un niveau de difficulté avant de
+    - Déroulement d'une partie :
+        - Début : Le joueur choisit un niveau de difficulté avant de
             démarrer.
-            o Clic gauche : Révèle une case.
-            o Clic droit : Permet de poser ou retirer un drapeau pour marquer une case suspectée de
+        - Clic gauche : Révèle une case.
+        - Clic droit : Permet de poser ou retirer un drapeau pour marquer une case suspectée de
             contenir une mine.
-            o Cascade : Si une case non minée, sans mine adjacente (tous les voisins de la case cliquée
+        - Cascade : Si une case non minée, sans mine adjacente (tous les voisins de la case cliquée
             ne contiennent pas une mine), est découverte, toutes ses cases adjacentes sont
             automatiquement révélées.
-            o Victoire : Lorsque toutes les cases non minées ont été dévoilées.
-            o Défaite : Si le joueur clique sur une mine.
+        - Victoire : Lorsque toutes les cases non minées ont été dévoilées.
+        - Défaite : Si le joueur clique sur une mine.
 
 - Mode Personnalisation: Donne la possibilité pour le joueur de définir la taille de la grille et le nombre de mines avec 
     les même règles du jeu de mode classique.
@@ -110,23 +110,23 @@ Contenu de l'archive :
     qui vont s’afficher vont également évoluer.
 
 - Mode Compétition : Contre-la-montre où le but est de découvrir le maximum de cases en un temps limité.
-    o Victoire : Lorsque toutes les cases non minées ont été dévoilées avant le temps limite.
-    o Défaite : Si le joueur clique sur une mine ou si toutes les cases non minées ne sont pas dévoilées avant le temps limite.
+    - Victoire : Lorsque toutes les cases non minées ont été dévoilées avant le temps limite.
+    - Défaite : Si le joueur clique sur une mine ou si toutes les cases non minées ne sont pas dévoilées avant le temps limite.
 
 - Mode Inversé : 
 
     Le jeu de mode classique est inversée. Le joueur doit placer les mines correctement en se basant sur des
     indices, plutôt que de les découvrir. 
 
-    • Déroulement d'une partie :
-            o Début : Le joueur choisit un niveau de difficulté avant de
+    - Déroulement d'une partie :
+        - Début : Le joueur choisit un niveau de difficulté avant de
             démarrer. Le jeu révèle automatiquement au moins 70 % des cases non minées. En se basant sur les indices de ces cases, 
             le joueur doit identifier et révéler toutes les mines présentes sur la grille. Attention : toutes les mines dans ce jeu 
             sont adjacentes aux cases révélées automatiquement.
-            o Clic gauche : Révèle une case.
-            o Clic droit : Permet de poser ou retirer un drapeau pour marquer une case suspectée d'être une case non minée.
-            o Victoire : lorsque toutes les mines ont été trouvées et révélées.
-            o Défaite : Si le joueur clique sur une case non minée.
+        - Clic gauche : Révèle une case.
+        - Clic droit : Permet de poser ou retirer un drapeau pour marquer une case suspectée d'être une case non minée.
+        - Victoire : lorsque toutes les mines ont été trouvées et révélées.
+        - Défaite : Si le joueur clique sur une case non minée.
 
 
 #### Paramètres
@@ -135,10 +135,10 @@ Le jeu propose plusieurs paramètres que l'utilisateur peut configurer pour pers
 Pour y accéder, il suffit de cliquer sur l’icône Paramètres située dans le menu principal.
 
 Paramètres disponibles :
-    - Thèmes graphiques : permet de choisir entre plusieurs styles visuels (classique, mode nuit).
+- Thèmes graphiques : permet de choisir entre plusieurs styles visuels (classique, mode nuit).
 
-    - Seconde chance : offre au joueur la possibilité de survivre à un premier clic sur une mine 
-        (ou à un premier clic sur une case non minée dans le mode inversé), en lui donnant une seconde opportunité.
+- Seconde chance : offre au joueur la possibilité de survivre à un premier clic sur une mine 
+(ou à un premier clic sur une case non minée dans le mode inversé), en lui donnant une seconde opportunité.
 
-    - Son : permet d’activer ou de désactiver les effets sonores du jeu.
+- Son : permet d’activer ou de désactiver les effets sonores du jeu.
 
