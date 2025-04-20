@@ -1,6 +1,6 @@
 #### Démineur
 
-  - Auteurs :
+    Auteurs :
   - [Sufaj Blendi]
 	Numéro étudiant : 12207975
 
