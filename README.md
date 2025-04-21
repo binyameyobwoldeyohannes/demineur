@@ -2,10 +2,10 @@
 
   - Auteurs :
   - [Sufaj Blendi]
-  - Numéro étudiant : 12207975
+	Numéro étudiant : 12207975
 
   - [Woldeyohannes Binyam Eyob]
-  - Numéro étudiant : 12306986
+	Numéro étudiant : 12306986
     
   - Identifiant du projet sur la forge : 38480
 
