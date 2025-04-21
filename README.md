@@ -1,13 +1,13 @@
 #### Démineur
 
-    Auteurs :
-  - [Sufaj Blendi]
+  - Auteurs :
+    [Sufaj Blendi]
 	Numéro étudiant : 12207975
 
-  - [Woldeyohannes Binyam Eyob]
+    [Woldeyohannes Binyam Eyob]
 	Numéro étudiant : 12306986
     
-  - Identifiant du projet sur la forge : 38480
+    Identifiant du projet sur la forge : 38480
 
 
 #### Prérequis
