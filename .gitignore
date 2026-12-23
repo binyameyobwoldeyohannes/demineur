@@ -1,0 +1,23 @@
+# Fichiers compilés et objets
+bin/*
+!bin/.gitkeep
+obj/*
+!obj/.gitkeep
+*.o
+*.obj
+*.exe
+*.out
+*.dll
+*.so
+*.a
+*.dylib
+
+# Documentation Doxygen générée
+doc/html/
+doc/latex/
+
+# Fichiers IDE / système
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
